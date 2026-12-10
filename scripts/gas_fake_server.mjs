@@ -56,6 +56,8 @@ class Sheet {
   setColumnWidth() { return this; }
   clear() { this.data = []; return this; }
   clearContents() { this.data = []; return this; }
+  protect() { this.prot = true; const o = { setDescription: () => o, setWarningOnly: () => o }; return o; }
+  getProtections() { return this.prot ? [{}] : []; }
 }
 class SS {
   constructor(id, name) { this.id = id; this.name = name; this.sheets = [new Sheet('Sayfa1')]; }
@@ -74,6 +76,7 @@ const ctx = {
     getActive: () => files.main,
     create: (name) => { const id = 'y' + crypto.randomUUID().slice(0, 6); files[id] = new SS(id, name); return files[id]; },
     openById: (id) => { if (!files[id]) throw new Error('yok'); return files[id]; },
+    ProtectionType: { SHEET: 'SHEET' },
   },
   PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (props.has(k) ? props.get(k) : null), setProperty: (k, v) => props.set(k, String(v)), deleteProperty: (k) => props.delete(k) }) },
   CacheService: { getScriptCache: () => ({ get: (k) => cache.get(k) ?? null, put: (k, v) => { if (v.length > 100000) throw new Error('büyük'); cache.set(k, v); }, remove: (k) => cache.delete(k) }) },

@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * Agalar Ski Trip — ortak veri sunucusu (Google Apps Script)
  *
@@ -5,20 +6,23 @@
  * "Web uygulaması" olarak dağıtılır: Yürüten = Ben, Erişim = Herkes.
  * Kurulum adımları: README.md → "Veri sunucusu kurulumu".
  *
+ * İzin: @OnlyCurrentDoc sayesinde kod YALNIZCA bağlı olduğu bu e-tabloya erişir
+ * (diğer e-tablolarına, Drive'ına erişim istemez). İkinci izin, saatlik yedeğin arka planda çalışması içindir.
+ *
  * Güvenlik: Sitenin kodu herkese açık; veriyi okumak ve yazmak için paylaşım linkindeki
  * ?k= erişim kodu gerekir. Kod, kurulum() çalışınca üretilir ve sadece bu projede saklanır.
  *
  * Yedek (kayıtlar bir hatayla bozulmasın diye):
  *  1. Her yazma işlemi "Kayıt" sayfasına tam haliyle eklenir; bu sayfa hiç silinmez.
  *  2. Silinen evler satırdan kaldırılmaz, "silindi" sütunu doldurulur (geri almak = hücreyi boşalt).
- *  3. Saatte bir, değişiklik varsa tüm veri ayrı bir "yedekler" e-tablosuna yazılır.
+ *  3. Saatte bir, değişiklik varsa tüm veri "Yedekler" sayfasına yeni satır olarak yazılır.
  *  4. Google E-Tablolar'ın kendi sürüm geçmişi (Dosya → Sürüm geçmişi).
- *  Geri yükleme: geriYukle(satırNo) — yedekler dosyasındaki satırı veriye geri yazar.
+ *  Geri yükleme: geriYukle(satırNo) — Yedekler sayfasındaki satırı veriye geri yazar.
  */
 
 const SITE_URL = 'https://oguzzkk.github.io/agalar-ski-trip/';
 const TZ = 'Europe/Istanbul';
-const T = {ev: 'Evler', oy: 'Oylar', aga: 'Agalar', ayar: 'Ayar', log: 'Kayıt', bilgi: 'Bilgi'};
+const T = {ev: 'Evler', oy: 'Oylar', aga: 'Agalar', ayar: 'Ayar', log: 'Kayıt', bilgi: 'Bilgi', yedek: 'Yedekler'};
 const HEAD = {
   'Evler': ['id', 'merkez', 'tur', 'baslik', 'url', 'fiyat', 'fiyatTip', 'kap', 'lat', 'lon', 'km', 'not', 'ekleyen', 'eklendi', 'guncellendi', 'silindi'],
   'Oylar': ['kisi', 'tur', 'hedef', 'deger', 'zaman'],
@@ -172,21 +176,9 @@ function state_() {
 
 /* ---------------- yedek ---------------- */
 
+/** Saatlik tetikleyici çağırır: veri değiştiyse tüm veriyi "Yedekler" sayfasına yeni satır olarak yazar. */
 function yedekAl() {
   const props = PropertiesService.getScriptProperties();
-  let yss = null;
-  const id = props.getProperty('YEDEK_ID');
-  if (id) {
-    try { yss = SpreadsheetApp.openById(id); } catch (err) { yss = null; }
-  }
-  if (!yss) {
-    yss = SpreadsheetApp.create('Agalar Ski Trip — yedekler');
-    props.setProperty('YEDEK_ID', yss.getId());
-    const s0 = yss.getSheets()[0];
-    s0.setName('Yedekler');
-    s0.appendRow(['zaman', 'ev', 'oy', 'aga', 'veri (JSON, parça 1)', 'parça 2', 'parça 3', 'parça 4', 'parça 5']);
-    s0.setFrozenRows(1);
-  }
   const dump = {};
   [T.ev, T.oy, T.aga, T.ayar].forEach(function (n) { dump[n] = sheet_(n).getDataRange().getValues(); });
   const json = JSON.stringify(dump);
@@ -194,17 +186,26 @@ function yedekAl() {
   if (props.getProperty('YEDEK_SON') === h) return 'değişiklik yok';
   const parts = [];
   for (let i = 0; i < json.length; i += 45000) parts.push("'" + json.slice(i, i + 45000));
-  const s = yss.getSheetByName('Yedekler') || yss.getSheets()[0];
-  s.appendRow([new Date(), dump[T.ev].length - 1, dump[T.oy].length - 1, dump[T.aga].length - 1].concat(parts));
+  yedekSheet_().appendRow([new Date(), dump[T.ev].length - 1, dump[T.oy].length - 1, dump[T.aga].length - 1].concat(parts));
   props.setProperty('YEDEK_SON', h);
   return 'yedeklendi';
 }
 
-/** Yedekler dosyasındaki bir satırı (varsayılan: son satır) veriye geri yazar. Önce şimdiki hali yedekler. */
+function yedekSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let s = ss.getSheetByName(T.yedek);
+  if (!s) {
+    s = ss.insertSheet(T.yedek);
+    s.appendRow(['zaman', 'ev', 'oy', 'aga', 'veri (JSON, parça 1)', 'parça 2', 'parça 3', 'parça 4', 'parça 5']);
+    s.setFrozenRows(1);
+  }
+  return s;
+}
+
+/** Yedekler sayfasındaki bir satırı (varsayılan: son satır) veriye geri yazar. Önce şimdiki hali yedekler. */
 function geriYukle(satir) {
   const props = PropertiesService.getScriptProperties();
-  const yss = SpreadsheetApp.openById(props.getProperty('YEDEK_ID'));
-  const s = yss.getSheetByName('Yedekler') || yss.getSheets()[0];
+  const s = yedekSheet_();
   const r = Number(satir) > 1 ? Number(satir) : s.getLastRow();
   const row = s.getRange(r, 1, 1, s.getLastColumn()).getValues()[0];
   const dump = JSON.parse(row.slice(4).filter(function (c) { return c !== ''; }).join(''));
@@ -223,10 +224,15 @@ function geriYukle(satir) {
 
 /* ---------------- kurulum ---------------- */
 
-/** Bir kez çalıştır: sayfaları, erişim kodunu, yedek dosyasını ve saatlik yedeği kurar. */
+/** Bir kez çalıştır: sayfaları, erişim kodunu ve saatlik yedeği kurar. */
 function kurulum() {
   const ss = SpreadsheetApp.getActive();
   [T.ev, T.oy, T.aga, T.ayar, T.log].forEach(sheet_);
+  [ss.getSheetByName(T.log), yedekSheet_()].forEach(function (s) {
+    if (!s.getProtections(SpreadsheetApp.ProtectionType.SHEET).length) {
+      s.protect().setDescription('Yedek/kayıt: elle değiştirme').setWarningOnly(true);
+    }
+  });
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('KEY')) props.setProperty('KEY', Utilities.getUuid().replace(/-/g, '').slice(0, 12));
   ScriptApp.getProjectTriggers().forEach(function (t) {
@@ -243,11 +249,11 @@ function kurulum() {
   b.clear();
   b.getRange(1, 1, 7, 2).setValues([
     ['Agalara gönderilecek link', link],
-    ['Yedek dosyası', 'https://docs.google.com/spreadsheets/d/' + props.getProperty('YEDEK_ID')],
-    ['Yedekleme', 'Saatte bir, değişiklik varsa yedek dosyasına yeni satır. Her kayıt ayrıca "Kayıt" sayfasına eklenir.'],
+    ['Yedekler', 'Saatte bir, değişiklik varsa tüm veri "Yedekler" sayfasına yeni satır olarak yazılır.'],
+    ['Kayıt', 'Her ekleme, oy ve silme yapanın adıyla "Kayıt" sayfasına eklenir; bu sayfa hiç silinmez.'],
     ['Silinen evler', 'Evler sayfasında "silindi" sütunu dolu olanlar. Geri almak için o hücreyi boşalt.'],
     ['Uyarı', 'Sütunların sırasını ve başlıklarını değiştirme; site bu sırayla okur.'],
-    ['Geri yükleme', 'Apps Script\'te geriYukle fonksiyonu: yedek dosyasındaki satırı veriye geri yazar.'],
+    ['Geri yükleme', 'Apps Script\'te geriYukle fonksiyonu: Yedekler sayfasındaki satırı veriye geri yazar.'],
     ['Kurulum', new Date()]
   ]);
   b.setColumnWidth(1, 200);
