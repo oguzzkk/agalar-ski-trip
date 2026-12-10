@@ -4,8 +4,9 @@ Kullanım:
   uv run --with numpy --with pillow --with shapely --with pyshp python -I 05_relief.py \
       <config.json> <raw_dem_klasor> <site_klasor> <raw_cikti_klasor>
 Çıktı:
-  <site>/img/tr.jpg               ulusal kabartma (Web Mercator, z7)
-  <site>/img/r/<id>.jpg           merkez kabartması (z12 / z11, eş yükselti eğrili)
+  <site>/img/tr.webp, tr-d.webp   ulusal kabartma (Web Mercator, z7), açık ve karanlık tema; kenarlar saydam
+  <site>/img/r/<id>.webp, -d.webp merkez kabartması (z12 / z11, eş yükselti eğrili), kenarı dairesel saydam
+  Karanlık sürüm ve kenar yumuşatma görsele gömülü: tarayıcıda CSS filter/mask yok, pinch zoom akıcı kalır.
   <raw_cikti>/relief_meta.json    her görselin enlem/boylam sınırları
   <raw_cikti>/dem_<id>.npz        örnekleme için yükseklik dizisi + konum bilgisi
 """
@@ -18,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import shapefile  # pyshp
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 from shapely.geometry import shape
 from shapely.ops import unary_union
 
@@ -128,6 +129,21 @@ print("Türkiye il poligonu:", len(tr))
 
 meta = {}
 
+
+def save_pair(rgb, alpha, stem):
+    """Açık + karanlık WebP, alfa kanallı. Karanlık = eski CSS filtresinin (brightness .56, saturate .85) aynısı."""
+    a = Image.fromarray(np.clip(alpha * 255, 0, 255).astype(np.uint8), "L")
+    light = Image.fromarray(rgb)
+    dark = ImageEnhance.Brightness(ImageEnhance.Color(light).enhance(0.85)).enhance(0.56)
+    out = []
+    for im, suf in ((light, ""), (dark, "-d")):
+        im = im.convert("RGBA")
+        im.putalpha(a)
+        f = stem.parent / f"{stem.name}{suf}.webp"
+        im.save(f, "WEBP", quality=80, method=6)
+        out.append(f.stat().st_size)
+    return out
+
 # --- ulusal ---
 S_, W_, N_, E_ = 35.0, 25.0, 42.9, 45.6
 el, b, gt = mosaic(S_, W_, N_, E_, 7)
@@ -145,9 +161,12 @@ land = (el > 0.5)[..., None]
 fade = np.array([236, 239, 242], np.float32)
 outside = img.astype(np.float32) * 0.35 + fade * 0.65
 res = np.where(land, img * mask + outside * (1 - mask), img).astype(np.uint8)
-Image.fromarray(res).save(SITE / "img" / "tr.jpg", quality=80, optimize=True, progressive=True)
+hh, ww = res.shape[:2]
+ax = np.clip(np.minimum(np.arange(ww), ww - 1 - np.arange(ww)) / (ww * 0.05), 0, 1)
+ay = np.clip(np.minimum(np.arange(hh), hh - 1 - np.arange(hh)) / (hh * 0.08), 0, 1)
+sizes = save_pair(res, ay[:, None] * ax[None, :], SITE / "img" / "tr")
 meta["tr"] = b
-print("tr.jpg", res.shape, f'{(SITE / "img" / "tr.jpg").stat().st_size/1e3:.0f} KB', b)
+print("tr.webp", res.shape, [f"{x/1e3:.0f} KB" for x in sizes], b)
 
 # --- merkezler ---
 for r in CFG:
@@ -157,10 +176,12 @@ for r in CFG:
     el, b, gt = mosaic(r["lat"] - dlat, r["lon"] - dlon, r["lat"] + dlat, r["lon"] + dlon, z)
     pix = 156543.03 * math.cos(math.radians(r["lat"])) / 2 ** z
     img = colorize(el, pix, zf=2.6 if z == 12 else 3.0, contours=True)
-    p = SITE / "img" / "r" / f'{r["id"]}.jpg'
-    Image.fromarray(img).save(p, quality=78, optimize=True, progressive=True)
+    hh, ww = img.shape[:2]
+    yy, xx = np.mgrid[0:hh, 0:ww]
+    rr = np.hypot((xx - (ww - 1) / 2) / ((ww - 1) / 2), (yy - (hh - 1) / 2) / ((hh - 1) / 2))
+    sizes = save_pair(img, np.clip((1 - rr) / 0.18, 0, 1), SITE / "img" / "r" / r["id"])
     np.savez_compressed(OUTRAW / f'dem_{r["id"]}.npz', el=el, gt=np.array(gt))
     meta[r["id"]] = b
-    print(r["id"], img.shape, f"{p.stat().st_size/1e3:.0f} KB", f"{el.min():.0f}..{el.max():.0f} m")
+    print(r["id"], img.shape, [f"{x/1e3:.0f} KB" for x in sizes], f"{el.min():.0f}..{el.max():.0f} m")
 
 (OUTRAW / "relief_meta.json").write_text(json.dumps(meta))

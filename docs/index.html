@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agalar Ski Trip</title>
+<title>Agalar S*KI Trip</title>
 <meta name="description" content="Agalarla yılbaşı kayak planı: Türkiye'deki kayak merkezleri, evler, kişi başı fiyatlar ve oylar tek haritada.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AGALAR SKI TRIP">
+<meta property="og:title" content="AGALAR S*KI TRIP">
 <meta property="og:description" content="Kayak merkezleri, evler, kişi başı fiyatlar ve oylar tek haritada.">
 <meta property="og:image" content="https://oguzzkk.github.io/agalar-ski-trip/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px max(16px,2vw);border-bottom:1px solid var(--line)}
 .bar h1{margin:0 auto 0 0;font:800 30px/1 'Barlow Condensed',sans-serif;letter-spacing:-.01em;white-space:nowrap}
-.bar h1 span{color:var(--or)}
+.bar{position:relative}
+.bar h1 .ski{color:var(--or)}
+.cens{font-style:normal;display:inline-block;font-size:.5em;line-height:0;vertical-align:.7em;margin:0 .07em 0 .05em}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px;cursor:pointer;min-height:36px;white-space:nowrap}
 .chip:hover{border-color:var(--ink)}
@@ -90,7 +92,6 @@ textarea{min-height:80px;resize:vertical}
 .pill{font-size:13px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--card);white-space:nowrap}
 .pill.or{background:var(--or2);color:var(--or)}
 .pill.dn{color:#c0262d}
-.more summary{cursor:pointer;font-weight:600;padding:12px 4px;border-top:1px solid var(--line);color:var(--mut)}
 .av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 12.5px/1 Barlow,sans-serif;border:2px solid var(--bg);flex:none}
 .avs{display:inline-flex}.avs .av+.av{margin-left:-7px}
 .empty{border:1.5px dashed var(--line2);border-radius:10px;padding:16px;color:var(--mut)}
@@ -166,10 +167,6 @@ h4.mt{margin-top:16px}
 .leaflet-control-attribution a{color:var(--mut)}
 .leaflet-tooltip.tt{background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:6px;font:600 14px/1.25 Barlow,sans-serif;box-shadow:none;padding:4px 8px}
 .leaflet-tooltip.tt::before{display:none}
-.rr{-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
-.rtr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .relief{filter:brightness(.56) saturate(.85)}}
-:root[data-theme=dark] .relief{filter:brightness(.56) saturate(.85)}
 .wt{fill:var(--sea);fill-opacity:1;stroke:none}
 .pb{stroke:var(--pb);stroke-width:1px;stroke-dasharray:3 3;fill:none}
 .trl{stroke:var(--tr);stroke-width:1.5px;fill:none}
@@ -206,13 +203,17 @@ h4.mt{margin-top:16px}
 .rs.rk3 b{font-size:15px}
 .rs i{font:700 13px/1 Barlow,sans-serif;font-style:normal;background:var(--or);color:#fff;border-radius:999px;padding:3px 7px}
 .rs.hot .dot{background:var(--or)}
-.rs.sel .dot{animation:pulse 1.8s ease-out infinite}
+.rs .dot{position:relative}
+.rs.sel .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--or);animation:ring 1.8s ease-out infinite}
 .rs.sel b{font-size:19px}
 .rs:hover b{text-decoration:underline}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(234,88,12,.55)}100%{box-shadow:0 0 0 16px rgba(234,88,12,0)}}
-@media (prefers-reduced-motion:reduce){.rs.sel .dot{animation:none;box-shadow:0 0 0 5px rgba(234,88,12,.35)}}
+@keyframes ring{from{transform:scale(.75);opacity:.9}to{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rs.sel .dot::after{animation:none;opacity:.7;transform:none}}
+.rsw.off{display:none}
+.rs.nolab b,.rs.nolab i{visibility:hidden}
 .mapw[data-z="5"] .rs.rk2 b,.mapw[data-z="5"] .rs.rk3 b,.mapw[data-z="6"] .rs.rk3 b,.mapw[data-z="4"] .rs:not(.hot):not(.sel) b,.mapw[data-z="4"] .rs i{display:none}
 .mapw[data-z="11"] .rs i,.mapw[data-z="13"] .rs i{display:none}
+.mapw[data-z="5"] .rs.act b,.mapw[data-z="6"] .rs.act b{display:inline}
 .mapw[data-z="4"] .rs.rk3 .dot,.mapw[data-z="5"] .rs.rk3 .dot,.mapw[data-z="5"] .rs.rk3 i{opacity:.75}
 .mapw[data-z="11"] .rs .dot,.mapw[data-z="13"] .rs .dot{width:12px;height:12px;border-width:2px;transform:none}
 .tag{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));background:var(--or);color:#fff;font:700 15px/1 'Barlow Condensed',sans-serif;padding:5px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer;font-variant-numeric:tabular-nums}
@@ -221,14 +222,22 @@ h4.mt{margin-top:16px}
 .tag.diger{background:#4b5563}.tag.diger::after{border-top-color:#4b5563}
 .tag i{font-style:normal;margin-left:5px;opacity:.85}
 .tag.hl{outline:3px solid #fff;box-shadow:0 0 0 5px var(--or)}
+.tag.dot{width:14px;height:14px;padding:0;border-radius:50%;font-size:0;border:2px solid #fff;transform:translate(-50%,-50%)}
+.tag.dot::after,.tag.dot i{display:none}
+.tagw.hov .tag{outline:3px solid var(--ink);z-index:2}
+.no-ag .agw,.no-ag .agl{display:none}.no-otel .ht{display:none}.no-yer .lb,.no-yer .pk{display:none}
 .mapw[data-z="4"] .tagw,.mapw[data-z="5"] .tagw,.mapw[data-z="6"] .tagw,.mapw[data-z="7"] .tagw{display:none}
 .agrow{position:absolute;transform:translate(-13px,-50%)}
 .agrow .av{box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.mapw[data-z="9"] .agw,.mapw[data-z="11"] .agw,.mapw[data-z="13"] .agw{display:none}
+.mapw[data-z="9"] .agw,.mapw[data-z="11"] .agw,.mapw[data-z="13"] .agw,.mapw[data-z="4"]:not(.has-sel) .agw{display:none}
 .agl{stroke:var(--or);stroke-width:2px;stroke-dasharray:5 5;fill:none}
 .mapw[data-z="9"] .agl,.mapw[data-z="11"] .agl,.mapw[data-z="13"] .agl{display:none}
 .pin{position:absolute;left:-14px;top:-38px;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--or);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:grab}
-.mapbtn{position:absolute;right:10px;top:10px;z-index:1000;background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-weight:700;min-height:40px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mapctl{position:absolute;right:10px;top:10px;z-index:1000;display:flex;gap:6px;align-items:flex-start}
+.laypop{position:absolute;right:0;top:46px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:6px 12px;display:grid;min-width:210px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.laypop label{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.laypop input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--or)}
+.mapbtn{background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-weight:700;min-height:40px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .mapbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .street .wt,.street .rd,.street .rdc,.street .lb,.street .pk,.street .pb{display:none}
 .who{background:var(--or2)}
@@ -238,11 +247,53 @@ h4.mt{margin-top:16px}
 .share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .share code{flex:1 1 220px;overflow-wrap:anywhere;font-size:13px;background:var(--card);padding:9px 10px;border-radius:8px}
 .chip.me{border-color:var(--or);color:var(--or)}
+.pop{position:absolute;right:max(16px,2vw);top:calc(100% + 6px);z-index:1500;width:min(390px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pop .act{margin-top:12px;justify-content:flex-end}
+.wide{width:100%;margin-top:12px;text-align:left}
+.top h2{margin-bottom:12px}
+.bds{display:grid;gap:9px}
+.bd{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline}
+.bd>span{font-size:13px;font-weight:700;color:var(--mut)}
+.bd em{font-style:normal;color:var(--mut);font-size:14px}
+.bdl{background:none;border:0;padding:0;font:700 21px/1.15 'Barlow Condensed',sans-serif;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.bdl:hover{text-decoration-color:var(--or)}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px 9px;font:700 19px/1 'Barlow Condensed',sans-serif;color:var(--mut);cursor:pointer;min-height:48px;white-space:nowrap}
+.tabs button b{font:600 13px/1 Barlow,sans-serif;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--card);color:var(--mut);font-variant-numeric:tabular-nums}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--or)}
+.fsec{padding-top:14px;padding-bottom:12px}
+.fcs{display:flex;flex-wrap:wrap;gap:6px}
+.fc{border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;cursor:pointer;min-height:36px;white-space:nowrap}
+.fc:hover{border-color:var(--ink)}
+.fc[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cnt{font-size:14px;color:var(--mut);font-weight:600}
+.cnt .lnk{min-height:0;padding:0 0 0 6px}
+.bud{display:grid;gap:4px;margin-bottom:12px;font-size:14px;color:var(--mut)}
+.bud b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;padding:0;border:0;background:transparent;min-height:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--or) var(--p,100%),var(--line2) var(--p,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--or);margin-top:-9px}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line2)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--or)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--or)}
+.list{padding:0 20px 6px}
+.list>.rrow:first-child{border-top:0}
+.empty.m{margin:14px 0}
+.steps{margin:8px 0 0;padding-left:22px;color:var(--ink)}
+.steps li{margin:5px 0}
+.hrow{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}
+.hrow .rn{gap:8px;align-items:center}
+.hrow .rn b{font-size:20px}
+.hrow .pp{font:800 23px/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.hrow .rs2,.hrow .rm{grid-column:1/-1}
+.wn{color:#b45309;font-weight:600}
+.ag .me{font-style:normal;font-size:13px;color:var(--or);font-weight:700;margin-left:4px}
 @media (max-width:1000px){.app{grid-template-columns:minmax(0,1fr) 350px}}
 @media (max-width:680px){
 .app{grid-template-columns:1fr;grid-template-rows:50svh minmax(0,1fr)}
 #panel{border-left:0;border-top:1px solid var(--line)}
 .bar{padding:8px 16px}.bar h1{font-size:24px}
+.bar #addbtn{order:1;min-height:38px;padding:7px 12px}.chips{order:2;flex-basis:100%}
 .chip{font-size:14px;padding:5px 10px}
 .conn{display:none}
 .sec{padding:16px}
@@ -254,16 +305,18 @@ h2{font-size:30px}
 </head>
 <body>
 <header class="bar">
-  <h1>AGALAR <span>SKI</span> TRIP</h1>
-  <div class="chips"><button class="chip" id="chip-date" data-act="tripfocus">Tarih?</button><button class="chip" id="chip-n" data-act="tripfocus">Kaç kişi?</button><button class="chip me" id="chip-me" data-act="who" hidden>Sen kimsin?</button></div>
+  <h1 aria-label="Agalar Ski Trip">AGALAR <span class="ski">S<i class="cens" aria-hidden="true">*</i>KI</span> TRIP</h1>
+  <div class="chips"><button class="chip" id="chip-date" data-act="trip" aria-haspopup="dialog">Tarih?</button><button class="chip" id="chip-n" data-act="trip" aria-haspopup="dialog">Kaç kişi?</button><button class="chip me" id="chip-me" data-act="who" hidden>Sen kimsin?</button></div>
   <span class="conn" id="conn" data-s="wait">Bağlanıyor…</span>
   <button class="cta" id="addbtn" data-act="add">+ Ev ekle</button>
+  <div id="tripbox" class="pop" role="dialog" aria-label="Tarih ve kişi sayısı" hidden></div>
 </header>
 <main class="app">
   <div class="mapw" data-z="5">
     <div id="map" role="application" aria-label="Kayak merkezleri haritası"></div>
     <div id="pickhint" hidden><span>Evin yerine haritada dokun</span><button type="button" data-act="pickcancel">Vazgeç</button></div>
-    <button type="button" class="mapbtn" id="stbtn" data-act="street" aria-pressed="false">Sokak haritası</button>
+    <div class="mapctl"><button type="button" class="mapbtn" id="stbtn" data-act="street" aria-pressed="false">Sokak haritası</button><button type="button" class="mapbtn" id="laybtn" data-act="lay" aria-expanded="false">Katmanlar</button>
+      <div class="laypop" id="laypop" hidden><label><input type="checkbox" data-lay="ag" checked>Agaların illeri</label><label><input type="checkbox" data-lay="otel" checked>Oteller (OSM)</label><label><input type="checkbox" data-lay="yer" checked>Köy ve zirve adları</label></div></div>
     <div class="legend" aria-label="Harita anahtarı"><span><i style="background:#1e9e4a"></i>Çok kolay</span><span><i style="background:#1f6fd6"></i>Kolay</span><span><i style="background:#d7262e"></i>Orta</span><span><i style="background:#14171b"></i>Zor</span><span><i style="background:#121519;height:2px"></i>Lift</span><span><i style="background:#5b6878;width:8px;height:8px;border-radius:50%"></i>Otel</span></div>
   </div>
   <aside id="panel" aria-label="Plan paneli"><div id="pv"><section class="sec"><h2>Nereye gidiyoruz?</h2><p class="lead">Harita yükleniyor…</p></section></div></aside>
@@ -301,6 +354,17 @@ S.sort=LS.get('ast-sort')||'oy';S.me=LS.get('ast-me')||'';
 const API={url:'',k:''};
 {const q=new URLSearchParams(location.search),c=window.AST_CONFIG||{};API.url=/^https:\/\/|^http:\/\/localhost/.test(c.api||'')?c.api:'';const k=(q.get('k')||'').trim();if(k)LS.set('ast-k',k);API.k=k||LS.get('ast-k')||'';if(!API.url)S.conn='off';else if(!API.k)S.conn='kod'}
 const shareLink=()=>location.origin+location.pathname+'?k='+encodeURIComponent(API.k);
+/* filtreler ve katmanlar: kişiye özel, bu cihazda hatırlanır */
+const BUD=[750,1000,1500,2000,2500,3000,4000,5000,7500,0];/* 0 = sınırsız, kaydırıcının en sağı */
+const FDEF={buyuk:true,kar:false,hava:false,evli:false,butce:0,tur:{airbnb:true,otel:true,diger:true},sigar:false,yakin:false,elen:false};
+const jget=(k,d)=>{try{const v=JSON.parse(LS.get(k)||'null');return v&&typeof v==='object'&&!Array.isArray(v)?v:d}catch(e){return d}};
+S.f={...FDEF,...jget('ast-f',{})};S.f.tur={...FDEF.tur,...(S.f.tur||{})};if(!BUD.includes(S.f.butce))S.f.butce=0;
+S.lay={ag:true,otel:true,yer:true,...jget('ast-lay',{})};
+S.tab=['merkez','ev','aga'].includes(LS.get('ast-tab'))?LS.get('ast-tab'):'merkez';
+S.hsort=['oy','fiyat','pist'].includes(LS.get('ast-hsort'))?LS.get('ast-hsort'):'oy';
+const saveF=()=>LS.set('ast-f',JSON.stringify(S.f));
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const imgUrl=b=>b+(isDark()?'-d':'')+'.webp';
 
 const pd=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fdate=s=>{const d=pd(s);return d?d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):''};
@@ -327,6 +391,27 @@ const people=()=>[...new Set([...Object.keys(S.agalar),...Object.keys(S.votes),.
 const ini=u=>{const p=nm(u).trim().split(/\s+/);return ((p[0]||'?')[0]+((p[1]||'')[0]||'')).toLocaleUpperCase('tr')};
 const hue=u=>{let h=0;for(const c of String(u))h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
 const av=u=>`<span class="av" style="background:${hue(u)}" title="${esc(nm(u))}">${esc(ini(u))}</span>`;
+const rActive=r=>{const t=tally('r',r.id);return listingsOf(r.id).length>0||t.up.length>0||t.dn.length>0};
+function rVis(r){
+  if(S.sel===r.id)return true;
+  if(S.f.buyuk&&r.tier!==1&&!rActive(r))return false;
+  if(S.f.kar&&!(r.zirve>=2000))return false;
+  if(S.f.hava&&!(r.hava&&r.hava[0]&&r.hava[0].km<=50))return false;
+  if(S.f.evli&&!listingsOf(r.id).length)return false;
+  return true;
+}
+function hVis(x){
+  if(S.hl===x.id)return true;
+  const r=D.by[x.r];if(r&&!rVis(r))return false;
+  const p=price(x);
+  if(!S.f.tur[TUR[x.tur]?x.tur:'diger'])return false;
+  if(S.f.butce&&p.ppn!=null&&p.ppn>S.f.butce)return false;
+  if(S.f.sigar&&!p.fits)return false;
+  if(S.f.yakin&&!(x.km!=null&&+x.km<=5))return false;
+  if(S.f.elen&&tally('i',x.id).s<0)return false;
+  return true;
+}
+const hcmp={oy:(a,b)=>lsort(a,b),fiyat:(a,b)=>(price(a).ppn??1e12)-(price(b).ppn??1e12),pist:(a,b)=>(a.km??1e9)-(b.km??1e9)};
 const avgKm=r=>{const ps=Object.values(S.agalar).map(a=>a&&D.il[a.il]).filter(Boolean);return ps.length?ps.reduce((s,p)=>s+hav(p,r.p),0)/ps.length:null};
 const elevTxt=r=>r.taban&&r.zirve?`${nf.format(r.taban)}–${nf.format(r.zirve)} m`:'';
 let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},3600)}
@@ -364,41 +449,69 @@ function ranked(){
   return {arr:D.resorts.slice().sort(cmp[S.sort]||cmp.oy),I};
 }
 function row(r,I){
-  const x=I(r.id),bits=[r.pistKm?`${kmf(r.pistKm)} km pist`:'pist çizili değil',`${r.lift} lift`,elevTxt(r)].filter(Boolean).join(' · ');
+  const x=I(r.id),ap=r.hava&&r.hava[0];
+  const bits=[r.pistKm?`${kmf(r.pistKm)} km pist`:'pist çizili değil',`${r.lift} lift`,r.zirve?`zirve ${nf.format(r.zirve)} m`:'',ap?`${esc(ap.iata)} ${nf.format(ap.km)} km`:''].filter(Boolean).join(' · ');
   return `<button class="rrow" data-act="open" data-id="${r.id}"><span class="rn"><b>${esc(r.ad)}</b><em>${esc(r.il)}</em></span><span class="rs2">${bits}</span>`+
   `<span class="rm">${x.n?`<span class="pill or">${x.n} ev${x.min!=null?` · en ucuz ${tl(x.min)}/gece`:''}</span>`:''}${x.avg!=null?`<span class="pill">agalara ort. ${nf.format(x.avg)} km</span>`:''}${x.t.up.length?`<span class="avs">${x.t.up.map(av).join('')}</span>`:''}${x.t.dn.length?`<span class="pill dn">${x.t.dn.length} olmaz</span>`:''}</span></button>`;
 }
-function cardMini(x){
-  const p=price(x),r=D.by[x.r],t=tally('i',x.id);
-  return `<button class="rrow" data-act="ilan" data-id="${esc(x.id)}"><span class="rn"><b>${esc(x.baslik||'Ev')}</b><em>${esc(r?r.ad:'')}</em></span>`+
-  `<span class="rs2">${p.ppn!=null?`${tl(p.ppn)} kişi başı/gece`:tl(+x.fiyat)}${x.km!=null?` · pistlere ${kmf(+x.km)} km`:''}</span>${t.up.length?`<span class="rm"><span class="avs">${t.up.map(av).join('')}</span></span>`:''}</button>`;
+function hrow(x){
+  const p=price(x),r=D.by[x.r],t=tally('i',x.id),tur=TUR[x.tur]?x.tur:'diger';
+  const sub=[r?r.ad:'',x.km!=null&&isFinite(+x.km)?`pistlere ${kmf(+x.km)} km`:'',p.cap?`${p.cap} kişilik`:'',p.ppn!=null?'kişi başı/gece':TIP[TIP[x.fiyatTip]?x.fiyatTip:'toplam'].toLowerCase()].filter(Boolean).join(' · ');
+  return `<button class="rrow hrow" data-act="ilan" data-id="${esc(x.id)}" data-h="${esc(x.id)}"><span class="rn"><span class="ty ${tur}">${TUR[tur]}</span><b>${esc(x.baslik||'Ev')}</b></span><span class="pp">${p.ppn!=null?tl(p.ppn):tl(+x.fiyat)}</span>`+
+  `<span class="rs2">${esc(sub)}${p.fits?'':' · <span class="wn">herkes sığmaz</span>'}</span>${t.up.length||t.dn.length?`<span class="rm">${t.up.length?`<span class="avs">${t.up.map(av).join('')}</span>`:''}${t.dn.length?`<span class="pill dn">${t.dn.length} olmaz</span>`:''}</span>`:''}</button>`;
+}
+const onboard=()=>`<div class="empty m"><b>Henüz ev yok.</b><ol class="steps"><li>Üstteki tarih ve kişi düğmesinden planı gir.</li><li>Bir merkezi aç, “Airbnb'de ara” ile bak.</li><li>Beğendiğini “+ Ev ekle” ile haritaya iğnele; herkes oy versin.</li></ol></div>`;
+function vBoard(){
+  const rv=D.resorts.map(r=>({r,t:tally('r',r.id)})).filter(o=>o.t.up.length||o.t.dn.length).sort((a,b)=>(b.t.s-a.t.s)||(b.t.up.length-a.t.up.length));
+  const hv=Object.values(S.ilan).map(x=>({x,t:tally('i',x.id)})).filter(o=>o.t.s>0).sort((a,b)=>(b.t.s-a.t.s)||((price(a.x).ppn??1e12)-(price(b.x).ppn??1e12)));
+  const ppl=people(),voted=new Set(Object.entries(S.votes).filter(([u,v])=>v&&v.r&&Object.values(v.r).some(Boolean)).map(([u])=>u)),wait=ppl.filter(u=>!voted.has(u));
+  const rows=[];
+  if(rv.length){
+    const top=rv[0],tie=rv.filter(o=>o.t.s===top.t.s&&o.t.up.length===top.t.up.length);
+    rows.push(`<div class="bd"><span>${tie.length>1?'Berabere':'Önde'}</span><div>${tie.slice(0,3).map(o=>`<button class="bdl" data-act="open" data-id="${o.r.id}">${esc(o.r.ad)}</button>`).join(', ')} <em>${top.t.up.length} varım${top.t.dn.length?` · ${top.t.dn.length} olmaz`:''}</em></div></div>`);
+  }
+  if(hv.length){const h=hv[0],pp=price(h.x).ppn;rows.push(`<div class="bd"><span>Gözde ev</span><div><button class="bdl" data-act="ilan" data-id="${esc(h.x.id)}">${esc(h.x.baslik||'Ev')}</button> <em>${pp!=null?tl(pp)+' kişi başı/gece · ':''}${h.t.up.length} varım</em></div></div>`)}
+  if(rv.length&&wait.length)rows.push(`<div class="bd"><span>Oy bekleniyor</span><div>${wait.map(esc).join(', ')}</div></div>`);
+  const need=!nights()?'Tarihleri':!grp()?'Kişi sayısını':'';
+  return `<section class="sec top"><h2>Nereye gidiyoruz?</h2>${rows.length?`<div class="bds">${rows.join('')}</div>`:`<p class="lead" style="margin:0">Henüz oy yok. Bir merkeze dokun, beğendiysen “Varım” de; oylar geldikçe burası karar tablosuna döner.</p>`}
+  ${need&&live()?`<button class="ghost wide" data-act="trip">${need} gir: fiyatlar kişi başı geceye çevrilsin</button>`:''}
+  ${S.conn==='off'?`<div class="box">Ortak liste için veri sunucusu henüz bağlanmadı; harita ve merkez bilgileri yine de çalışıyor.</div>`:''}
+  ${S.conn==='kod'?`<div class="box">Evleri ve oyları görmek için agalara gönderilen linkle aç (sonunda <b>?k=</b> olan link). Bir kez açınca bu cihaz hatırlar.</div>`:''}</section>`;
+}
+function vTabs(){
+  const all=Object.values(S.ilan),hv=all.filter(hVis).length;
+  const T=[['merkez','Merkezler',D.resorts.filter(rVis).length],['ev','Evler',hv===all.length?hv:`${hv}/${all.length}`],['aga','Agalar',people().length]];
+  return `<div class="tabs" role="tablist">${T.map(([k,l,n])=>`<button role="tab" aria-selected="${S.tab===k}" data-act="tab" data-v="${k}">${l}<b>${n}</b></button>`).join('')}</div>`;
+}
+const fchip=(k,l)=>`<button class="fc" data-act="f" data-k="${k}" aria-pressed="${!!S.f[k]}">${l}</button>`;
+const sortCtl=(cur,act,opts)=>`<div class="sort" role="group" aria-label="Sıralama">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+function vMerkez(){
+  const {arr,I}=ranked(),vis=arr.filter(rVis),hid=arr.length-vis.length,hasAg=Object.values(S.agalar).some(a=>a&&D.il[a.il]);
+  return `<section class="sec fsec"><div class="fcs">${fchip('buyuk','Sadece büyükler')}${fchip('kar','Zirve 2.000 m+')}${fchip('hava','Havalimanı ≤ 50 km')}${fchip('evli','Ev eklenmiş')}</div>
+  <div class="sh" style="margin:12px 0 0"><span class="cnt">${vis.length} merkez${hid?` · ${hid} gizli`:''}</span>${sortCtl(S.sort,'sort',[['oy','Gözde'],['fiyat','Ucuz ev'],['yakin','Yakın']])}</div>
+  ${S.sort==='yakin'&&!hasAg?`<p class="hint">“Yakın” için Agalar sekmesinden illerinizi seçin.</p>`:''}</section>
+  <div class="list">${vis.length?vis.map(r=>row(r,I)).join(''):`<div class="empty m">Bu filtrelerle merkez kalmadı. <button class="lnk" data-act="fclear" data-v="r">Filtreleri temizle</button></div>`}</div>`;
+}
+function vEv(){
+  const all=Object.values(S.ilan),vis=all.filter(hVis).sort(hcmp[S.hsort]||hcmp.oy),bi=Math.max(0,BUD.indexOf(S.f.butce||0));
+  const fOn=S.f.butce||S.f.sigar||S.f.yakin||S.f.elen||Object.values(S.f.tur).some(v=>!v);
+  return `<section class="sec fsec"><label class="bud" for="f-bud"><span>Bütçe: <b id="bud-l">${S.f.butce?`en fazla ${tl(S.f.butce)}`:'sınırsız'}</b> kişi başı / gece</span><input type="range" id="f-bud" min="0" max="${BUD.length-1}" step="1" value="${bi}" style="--p:${(bi/(BUD.length-1)*100).toFixed(0)}%"></label>
+  ${S.f.butce&&(!nights()||!grp())?`<p class="hint" style="margin:-6px 0 10px">Bütçe tam çalışsın diye tarih ve kişi sayısını gir; şimdilik kişi başı fiyatı hesaplanamayan evler gizlenmiyor.</p>`:''}
+  <div class="fcs">${Object.keys(TUR).map(k=>`<button class="fc" data-act="ftur" data-k="${k}" aria-pressed="${!!S.f.tur[k]}">${TUR[k]}</button>`).join('')}${fchip('sigar','Herkes sığıyor')}${fchip('yakin','Pistlere ≤ 5 km')}${fchip('elen','Elenenleri gizle')}</div>
+  <div class="sh" style="margin:12px 0 0"><span class="cnt">${vis.length} ev${all.length-vis.length?` · ${all.length-vis.length} gizli`:''}${fOn?`<button class="lnk" data-act="fclear" data-v="h">temizle</button>`:''}</span>${sortCtl(S.hsort,'hsort',[['oy','Gözde'],['fiyat','Ucuz'],['pist','Piste yakın']])}</div></section>
+  <div class="list">${vis.length?vis.map(hrow).join(''):all.length?`<div class="empty m">Bu filtrelerle ev kalmadı. <button class="lnk" data-act="fclear" data-v="h">Filtreleri temizle</button></div>`:onboard()}</div>`;
+}
+function vAga(){
+  const ppl=people(),mine=S.agalar[S.me]&&S.agalar[S.me].il||'',dis=live()&&S.ready?'':' disabled';
+  const st=u=>{const v=S.votes[u]||{};return {oy:Object.values(v.r||{}).filter(Boolean).length+Object.values(v.i||{}).filter(Boolean).length,ev:Object.values(S.ilan).filter(x=>x.by===u).length}};
+  return `<section class="sec">${S.me&&live()?`<label class="fl">${esc(S.me)}, hangi ilden geliyorsun?<select id="my-il"${dis}><option value="">Seç</option>${D.iller.map(i=>`<option value="${esc(i.n)}"${mine===i.n?' selected':''}>${esc(i.n)}</option>`).join('')}</select></label>`:''}
+  ${ppl.length?`<ul class="ag">${ppl.map(u=>{const a=S.agalar[u],x=st(u);return `<li>${av(u)}<span>${esc(u)}${u===S.me?'<i class="me">sen</i>':''}</span><em>${a&&D.il[a.il]?esc(a.il):'il yok'} · ${x.oy} oy · ${x.ev} ev</em></li>`}).join('')}</ul>`:`<p class="hint">Henüz kimse katılmadı.</p>`}
+  <p class="hint">İller seçilince haritada kimin nereden geldiği görünür, her merkezde agalara uzaklık çıkar ve “Yakın” sıralaması çalışır.</p>
+  ${live()?`<div class="share"><code>${esc(shareLink())}</code><button class="ghost" data-act="copy">Linki kopyala</button></div><p class="hint">Agalara bu linki gönder; hesap gerekmez. Linki alan herkes ekleyip oy verebilir.</p>`:''}</section>`;
 }
 function vHome(){
-  const n=nights(),{arr,I}=ranked();
-  const main=arr.filter(r=>r.tier===1||I(r.id).n||I(r.id).t.up.length||I(r.id).t.dn.length),rest=arr.filter(r=>!main.includes(r));
-  const all=Object.values(S.ilan).sort(lsort),hasAg=Object.values(S.agalar).some(a=>a&&D.il[a.il]);
-  const mine=S.agalar[S.me]&&S.agalar[S.me].il||'';
-  const dis=live()&&S.ready?'':' disabled';
-  return `${vWho()}<section class="sec"><h2>Nereye gidiyoruz?</h2>
-  <p class="lead">Bir merkeze dokun, oradan Airbnb'de ara, beğendiğin evi haritaya iğnele. Herkes “Varım” ya da “Olmaz” der; sıralama kendiliğinden oluşur.</p>
-  <div class="trip"><label>Giriş<input type="date" id="t-in" min="2026-11-01" max="2027-05-31" value="${esc(S.trip.giris||'')}"${dis}></label><label>Çıkış<input type="date" id="t-out" min="2026-11-01" max="2027-05-31" value="${esc(S.trip.cikis||'')}"${dis}></label><label>Kişi<input type="number" id="t-n" min="1" max="40" inputmode="numeric" placeholder="?" value="${esc(grp()||'')}"${dis}></label></div>
-  ${!S.trip.giris&&!S.trip.cikis&&!dis?`<button class="ghost preset" data-act="preset">Yılbaşı önerisi: 31 Ara Perşembe → 3 Oca Pazar, 3 gece (1 Ocak Cuma tatil)</button>`:''}
-  <p class="hint">${n?`${n} gece${grp()?`, ${grp()} kişi`:''}. Fiyatlar kişi başı geceye çevrilir.`:'Tarih ve kişi sayısını girince her ev kişi başı gecelik fiyata çevrilir.'}</p>
-  ${S.conn==='off'?`<div class="box">Ortak liste için veri sunucusu henüz bağlanmadı; harita ve merkez bilgileri yine de çalışıyor.</div>`:''}
-  ${S.conn==='kod'?`<div class="box">Evleri ve oyları görmek için agalara gönderilen linkle aç (sonunda <b>?k=</b> olan link). Bir kez açınca bu cihaz hatırlar.</div>`:''}
-  </section>
-  <section class="sec"><div class="sh"><h3>Merkezler</h3><div class="sort" role="group" aria-label="Sıralama">${[['oy','Gözde'],['fiyat','Ucuz ev'],['yakin','Yakın']].map(([v,l])=>`<button data-act="sort" data-v="${v}" aria-pressed="${S.sort===v}">${l}</button>`).join('')}</div></div>
-  ${S.sort==='yakin'&&!hasAg?`<p class="hint">“Yakın” için aşağıdan illerinizi seçin.</p>`:''}
-  <div>${main.map(r=>row(r,I)).join('')}</div>
-  <details class="more"${S.more?' open':''}><summary>Küçük merkezler (${rest.length})</summary><div>${rest.map(r=>row(r,I)).join('')}</div></details></section>
-  <section class="sec"><h3>Evler${all.length?` · ${all.length}`:''}</h3>
-  ${all.length?all.slice(0,8).map(cardMini).join(''):`<div class="empty" style="margin-top:10px"><b>Henüz ev yok.</b> Bir merkezi aç, “Airbnb'de ara” ile bak, beğendiğini “Ev ekle” ile haritaya iğnele.</div>`}</section>
-  <section class="sec"><h3>Agalar nereden geliyor?</h3>
-  ${S.me&&live()?`<label class="fl" style="margin-top:10px">${esc(S.me)}, senin ilin<select id="my-il"${dis}><option value="">Seç</option>${D.iller.map(i=>`<option value="${esc(i.n)}"${mine===i.n?' selected':''}>${esc(i.n)}</option>`).join('')}</select></label>`:''}
-  ${Object.keys(S.agalar).length?`<ul class="ag">${Object.entries(S.agalar).sort((a,b)=>a[0].localeCompare(b[0],'tr')).map(([u,a])=>`<li>${av(u)}<span>${esc(nm(u))}</span><em>${a&&D.il[a.il]?esc(a.il):'il seçmedi'}</em></li>`).join('')}</ul>`:''}
-  <p class="hint">İller seçilince haritada kimin nereden geldiği görünür, her merkezde agalara uzaklık (kuş uçuşu) çıkar ve “Yakın” sıralaması çalışır.</p>
-  ${live()?`<div class="share"><code>${esc(shareLink())}</code><button class="ghost" data-act="copy">Linki kopyala</button></div><p class="hint">Agalara bu linki gönder; hesap gerekmez. Linki alan herkes ekleyip oy verebilir.</p>`:''}</section>
-  <p class="src">Pist, lift, yol ve köyler © OpenStreetMap katkıcıları; il sınırları Natural Earth; kabartma AWS Terrain Tiles. Pist uzunluğu yalnızca haritada çizili pistlerden hesaplandı, rakımlar uydu yükseklik verisinden (≈10 m).</p>`;
+  const body=S.tab==='ev'?vEv():S.tab==='aga'?vAga():vMerkez();
+  return `${vWho()}${vBoard()}${vTabs()}${body}<p class="src">Pist, lift, yol ve köyler © OpenStreetMap katkıcıları; il sınırları Natural Earth; kabartma AWS Terrain Tiles. Pist uzunluğu yalnızca haritada çizili pistlerden hesaplandı, rakımlar uydu yükseklik verisinden (≈10 m).</p>`;
 }
 function vWho(){
   if(!live()||!S.ready||(S.me&&!S.who))return '';
@@ -442,13 +555,14 @@ function agaDist(r){
   return `<div class="sh" style="margin:16px 0 0"><h4>Agalara uzaklık</h4><button class="lnk" data-act="showag">Haritada göster</button></div><ul class="kv">${L.map(x=>`<li>${av(x.u)}<span>${esc(nm(x.u))} · ${esc(x.il)}</span><em>${nf.format(x.km)} km</em></li>`).join('')}</ul><p class="hint">Ortalama ${nf.format(avg)} km, en uzak ${nf.format(L[L.length-1].km)} km. Kuş uçuşu; dağ yolu daha uzun.</p>`;
 }
 function vResort(){
-  const r=D.by[S.sel],L=listingsOf(r.id).sort(lsort);
-  return `<section class="sec"><button class="back" data-act="home">← Tüm merkezler</button><h2>${esc(r.ad)}</h2><p class="sub">${esc(r.il)}${r.tier===1?'':' · küçük merkez'}</p>
+  const r=D.by[S.sel],all=listingsOf(r.id).sort(lsort),L=all.filter(hVis),hid=all.length-L.length;
+  return `<section class="sec"><button class="back" data-act="home">← Listeye dön</button><h2>${esc(r.ad)}</h2><p class="sub">${esc(r.il)}${r.tier===1?'':' · küçük merkez'}</p>
   <div class="stats"><div><b>${r.pistKm?kmf(r.pistKm):'—'}</b><span>km pist</span></div><div><b>${r.lift}</b><span>lift</span></div><div><b>${r.taban?nf.format(r.taban):'—'}</b><span>taban, m</span></div><div><b>${r.zirve?nf.format(r.zirve):'—'}</b><span>zirve, m</span></div></div>
   ${diffBar(r)}<div class="vote">${voteBtns('r',r.id)}</div></section>
-  <section class="sec"><div class="sh"><h3>Evler${L.length?` · ${L.length}`:''}</h3><button class="cta" data-act="add" data-id="${r.id}">+ Ev ekle</button></div>
+  <section class="sec"><div class="sh"><h3>Evler${all.length?` · ${all.length}`:''}</h3><button class="cta" data-act="add" data-id="${r.id}">+ Ev ekle</button></div>
   <div class="links">${links(r)}</div>
-  ${L.length?L.map(card).join(''):`<div class="empty"><b>Bu bölgede henüz ev yok.</b> Yukarıdaki aramalarla bak; beğendiğin ilanın linkini ve fiyatını “Ev ekle” ile buraya koy.</div>`}
+  ${L.map(card).join('')}${hid?`<p class="hint">${hid} ev filtre yüzünden gizli. <button class="lnk" data-act="fclear" data-v="h">Ev filtrelerini temizle</button></p>`:''}
+  ${all.length?'':`<div class="empty"><b>Bu bölgede henüz ev yok.</b> Yukarıdaki aramalarla bak; beğendiğin ilanın linkini ve fiyatını “Ev ekle” ile buraya koy.</div>`}
   ${r.otel?`<p class="hint">OpenStreetMap'te bu çevrede ${r.otel} otel/pansiyon işaretli; yakınlaşınca gri noktalar.</p>`:''}</section>
   <section class="sec"><h3>Ulaşım</h3><ul class="kv">${r.hava.map(a=>`<li><b>${esc(a.iata)}</b><span>${esc(a.n)}</span><em>${nf.format(a.km)} km</em></li>`).join('')}${r.kasaba.map(k=>`<li><b>Şehir</b><span>${esc(k.n)}</span><em>${kmf(k.km)} km</em></li>`).join('')}${r.koy.map(k=>`<li><b>Köy</b><span>${esc(k.n)}</span><em>${kmf(k.km)} km</em></li>`).join('')}</ul>
   ${agaDist(r)}</section>
@@ -479,6 +593,16 @@ function vForm(){
   <div class="delc" id="delc" hidden><p>Bu ev herkesin listesinden silinir. Emin misin?</p><button type="button" class="danger" style="margin:0" data-act="delyes">Evet, sil</button><button type="button" class="ghost" data-act="delno">Vazgeç</button></div>
   </form></section>`;
 }
+function tripHtml(){
+  const dis=live()&&S.ready?'':' disabled',n=nights();
+  return `<div class="trip"><label>Giriş<input type="date" id="t-in" min="2026-11-01" max="2027-05-31" value="${esc(S.trip.giris||'')}"${dis}></label><label>Çıkış<input type="date" id="t-out" min="2026-11-01" max="2027-05-31" value="${esc(S.trip.cikis||'')}"${dis}></label><label>Kişi<input type="number" id="t-n" min="1" max="40" inputmode="numeric" placeholder="?" value="${esc(grp()||'')}"${dis}></label></div>
+  ${!S.trip.giris&&!S.trip.cikis&&!dis?`<button class="ghost preset" data-act="preset">Yılbaşı önerisi: 31 Ara Perşembe → 3 Oca Pazar, 3 gece (1 Ocak Cuma tatil)</button>`:''}
+  <p class="hint">${n?`${n} gece${grp()?`, ${grp()} kişi`:''}. Herkes aynı planı görür; fiyatlar kişi başı geceye çevrilir.`:'Tarih ve kişi sayısını girince her ev kişi başı gecelik fiyata çevrilir.'}</p>
+  ${dis?`<p class="hint">Ortak listeye bağlanınca değiştirilebilir.</p>`:''}<div class="act"><button class="ghost" data-act="tripclose">Tamam</button></div>`;
+}
+function openTrip(){const b=$('#tripbox');b.innerHTML=tripHtml();b.hidden=false;const f=b.querySelector('input:not([disabled])')||b.querySelector('button');if(f)f.focus()}
+function closeTrip(){$('#tripbox').hidden=true}
+function refreshTrip(force){const b=$('#tripbox');if(b.hidden)return;const ae=document.activeElement,inside=b.contains(ae);if(inside&&!force)return;const fid=inside?ae.id:'';b.innerHTML=tripHtml();if(fid){const el=document.getElementById(fid);if(el)el.focus()}}
 function render(){
   renderBar();
   if(!D.resorts.length)return;
@@ -494,73 +618,141 @@ function render(){
 const rk=r=>r._rk;
 function resortIcon(r){
   const t=tally('r',r.id),n=listingsOf(r.id).length;
-  const cls=`rs rk${rk(r)}${S.sel===r.id?' sel':''}${t.up.length?' hot':''}${LEFT.has(r.id)?' left':''}`;
-  return L.divIcon({className:'rsw',iconSize:[0,0],html:`<div class="${cls}"><span class="dot"></span><b>${esc(r.ad)}</b>${n?`<i>${n} ev</i>`:''}</div>`});
+  const cls=`rs rk${rk(r)}${S.sel===r.id?' sel':''}${t.up.length?' hot':''}${n||t.up.length||t.dn.length?' act':''}${LEFT.has(r.id)?' left':''}`;
+  return L.divIcon({className:'rsw'+(rVis(r)?'':' off'),iconSize:[0,0],html:`<div class="${cls}"><span class="dot"></span><b>${esc(r.ad)}</b>${n?`<i>${n} ev</i>`:''}</div>`});
 }
 function tagIcon(x){
   const p=price(x),t=tally('i',x.id),tur=TUR[x.tur]?x.tur:'diger';
   const lab=p.ppn!=null?tl(p.ppn):(x.fiyatTip==='gecelik'?tl(+x.fiyat)+'/gece':tl(+x.fiyat));
   return L.divIcon({className:'tagw',iconSize:[0,0],html:`<div class="tag ${tur}${S.hl===x.id?' hl':''}">${esc(lab)}${t.s>0?`<i>+${t.s}</i>`:''}</div>`});
 }
+let MK={},NAT=null;
 function syncMap(){
   if(!map)return;
   for(const r of D.resorts)if(r._m)r._m.setIcon(resortIcon(r));
-  LG.clearLayers();
+  LG.clearLayers();MK={};
   for(const x of Object.values(S.ilan)){
-    const lat=+x.lat,lon=+x.lon;if(!isFinite(lat)||!isFinite(lon))continue;
-    L.marker([lat,lon],{pane:'listings',icon:tagIcon(x),title:String(x.baslik||'Ev').slice(0,80),riseOnHover:true}).on('click',()=>openListing(x.id)).addTo(LG);
+    const lat=+x.lat,lon=+x.lon;if(!isFinite(lat)||!isFinite(lon)||!hVis(x))continue;
+    MK[x.id]=L.marker([lat,lon],{pane:'listings',icon:tagIcon(x),title:String(x.baslik||'Ev').slice(0,80),riseOnHover:true,zIndexOffset:S.hl===x.id?1000:0}).on('click',()=>openListing(x.id)).addTo(LG);
   }
-  AG.clearLayers();
-  const by={};for(const [u,a] of Object.entries(S.agalar))if(a&&D.il[a.il])(by[a.il]=by[a.il]||[]).push(u);
-  const r=S.sel&&D.by[S.sel];
-  for(const [il,us] of Object.entries(by)){
-    const p=D.il[il];
-    if(r)L.polyline([p,r.p],{pane:'agalar',className:'agl',interactive:false}).addTo(AG);
-    L.marker(p,{pane:'agalar',interactive:false,keyboard:false,icon:L.divIcon({className:'agw',iconSize:[0,0],html:`<div class="agrow avs">${us.map(av).join('')}</div>`})}).addTo(AG);
+  AG.clearLayers();mapw.classList.toggle('has-sel',!!S.sel);
+  if(S.lay.ag){
+    const by={};for(const [u,a] of Object.entries(S.agalar))if(a&&D.il[a.il])(by[a.il]=by[a.il]||[]).push(u);
+    const r=S.sel&&D.by[S.sel];
+    for(const [il,us] of Object.entries(by)){
+      const p=D.il[il];
+      if(r)L.polyline([p,r.p],{pane:'agalar',className:'agl',interactive:false}).addTo(AG);
+      L.marker(p,{pane:'agalar',interactive:false,keyboard:false,icon:L.divIcon({className:'agw',iconSize:[0,0],html:`<div class="agrow avs">${us.map(av).join('')}</div>`})}).addTo(AG);
+    }
+  }
+  declutterSoon();
+}
+/* etiket ayıklama: çakışan merkez adlarından önemsiz olanı gizle, çakışan fiyat etiketini noktaya çevir */
+let dq=0;
+function declutterSoon(){cancelAnimationFrame(dq);dq=requestAnimationFrame(declutter)}
+function declutter(){
+  if(!map)return;
+  const box=el=>el.getBoundingClientRect(),ov=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+  const placed=[],rs=D.resorts.filter(r=>r._m&&r._m.getElement()&&!r._m.getElement().classList.contains('off'));
+  for(const r of rs){const d=r._m.getElement().querySelector('.dot');if(d)placed.push(box(d))}
+  const pri=r=>(S.sel===r.id?1e7:0)+tally('r',r.id).up.length*1e5+listingsOf(r.id).length*1e4+(r.tier===1?1e3:0)+r.pistKm;
+  for(const r of rs.sort((a,b)=>pri(b)-pri(a))){
+    const w=r._m.getElement().querySelector('.rs');if(!w)continue;
+    w.classList.remove('nolab');
+    const b=w.querySelector('b');if(!b||getComputedStyle(b).display==='none')continue;
+    const rc=[box(b)],i=w.querySelector('i');if(i&&getComputedStyle(i).display!=='none')rc.push(box(i));
+    if(S.sel!==r.id&&rc.some(a=>placed.some(q=>ov(a,q))))w.classList.add('nolab');else placed.push(...rc);
+  }
+  const z=mapw.dataset.z,full=z==='11'||z==='13';
+  const tp=id=>(S.hl===id?1e12:0)+tally('i',id).s*1e8-(price(S.ilan[id]).ppn||0);
+  for(const id of Object.keys(MK).sort((a,b)=>tp(b)-tp(a))){
+    const el=MK[id].getElement(),t=el&&el.querySelector('.tag');if(!t)continue;
+    t.classList.remove('dot');
+    if(S.hl===id)continue;
+    if(!full){t.classList.add('dot');continue}
+    const rc=box(t);
+    if(placed.some(q=>ov(rc,q)))t.classList.add('dot');else placed.push(rc);
   }
 }
+/* yakınlığa göre katman yükle/kaldır: uzakta DOM'da yüzlerce etiket tutmayalım */
+const tog=(l,on)=>{if(!l)return;const has=map.hasLayer(l);if(on&&!has)l.addTo(map);else if(!on&&has)map.removeLayer(l)};
+function layerSync(){
+  if(!map)return;
+  const z=map.getZoom(),vb=map.getBounds().pad(.4);
+  for(const r of D.resorts){
+    if(!r._img)continue;
+    const near=z>=8.5&&vb.intersects(r._rb);
+    tog(r._img,near);tog(r._g,near);
+    if(!r._lab)continue;
+    tog(r._lab.town,near&&z>=9&&S.lay.yer);
+    tog(r._lab.peak,near&&z>=11&&S.lay.yer);
+    tog(r._lab.vill,near&&z>=12.5&&S.lay.yer);
+    tog(r._lab.hotel,near&&z>=12.5&&S.lay.otel);
+  }
+}
+function applyLayers(){
+  mapw.classList.toggle('no-ag',!S.lay.ag);mapw.classList.toggle('no-otel',!S.lay.otel);mapw.classList.toggle('no-yer',!S.lay.yer);
+  for(const k of Object.keys(S.lay)){const c=document.querySelector(`[data-lay="${k}"]`);if(c)c.checked=!!S.lay[k]}
+  layerSync();syncMap();
+}
+function themeSync(){
+  if(!map)return;
+  if(NAT)NAT.setUrl(imgUrl('img/tr'));
+  for(const r of D.resorts)if(r._img)r._img.setUrl(imgUrl('img/r/'+r.id));
+}
 function drawDetail(r,d){
-  const g=L.layerGroup().addTo(map);
-  for(const c of d.water)L.polygon(c,{pane:'water',className:'wt',interactive:false}).addTo(g);
+  const g=L.layerGroup();
+  for(const c of d.water)L.polygon(c,{pane:'water',className:'wt',interactive:false,smoothFactor:1.5}).addTo(g);
   const byK={};for(const x of d.roads)(byK[x.k]=byK[x.k]||[]).push(x.c);
-  for(const k of [5,4,3,2,1,0])if(byK[k]){L.polyline(byK[k],{pane:'roads',className:'rdc rd'+k,interactive:false}).addTo(g);L.polyline(byK[k],{pane:'roads',className:'rd rd'+k,interactive:false}).addTo(g)}
+  for(const k of [5,4,3,2,1,0])if(byK[k]){L.polyline(byK[k],{pane:'roads',className:'rdc rd'+k,interactive:false,smoothFactor:2}).addTo(g);L.polyline(byK[k],{pane:'roads',className:'rd rd'+k,interactive:false,smoothFactor:2}).addTo(g)}
   for(const p of d.pistes){const k=DIFF[p.d]?p.d:'u';L.polyline(p.c,{pane:'pistes',className:'ps ps-'+k}).bindTooltip(esc((p.n?p.n+' · ':'')+DIFF[k][0]),{sticky:true,className:'tt'}).addTo(g)}
   for(const l of d.lifts){
     L.polyline(l.c,{pane:'lifts',className:'lf'}).bindTooltip(esc((l.n?l.n+' · ':'')+l.t),{sticky:true,className:'tt'}).addTo(g);
     for(const q of [l.c[0],l.c[l.c.length-1]])L.circleMarker(q,{pane:'lifts',radius:2.6,className:'lfs',interactive:false}).addTo(g);
   }
-  for(const h of d.hotels)L.circleMarker(h.p,{pane:'pois',radius:4,className:'ht'}).bindTooltip(esc(h.n||TOUR[h.t]||'Otel'),{className:'tt'}).addTo(g);
-  const lab=(p,html)=>L.marker(p,{pane:'labels',interactive:false,keyboard:false,icon:L.divIcon({className:'lbw',iconSize:[0,0],html})}).addTo(g);
-  for(const p of d.places)lab(p.p,`<span class="lb lb${+p.t||0}">${esc(p.n)}</span>`);
-  for(const p of d.peaks)lab(p.p,`<span class="pk"><i></i>${esc(p.n)}${p.e?` <em>${nf.format(p.e)}</em>`:''}</span>`);
+  const lab={town:L.layerGroup(),vill:L.layerGroup(),peak:L.layerGroup(),hotel:L.layerGroup()};
+  for(const h of d.hotels)L.circleMarker(h.p,{pane:'pois',radius:4,className:'ht'}).bindTooltip(esc(h.n||TOUR[h.t]||'Otel'),{className:'tt'}).addTo(lab.hotel);
+  const mk=(p,html,grp)=>L.marker(p,{pane:'labels',interactive:false,keyboard:false,icon:L.divIcon({className:'lbw',iconSize:[0,0],html})}).addTo(grp);
+  for(const p of d.places){const t=+p.t||0;mk(p.p,`<span class="lb lb${t}">${esc(p.n)}</span>`,t<=1?lab.town:lab.vill)}
+  for(const p of d.peaks)mk(p.p,`<span class="pk"><i></i>${esc(p.n)}${p.e?` <em>${nf.format(p.e)}</em>`:''}</span>`,lab.peak);
+  r._g=g;r._lab=lab;
   r._ends=[...d.lifts.flatMap(l=>[l.c[0],l.c[l.c.length-1]]),...d.pistes.flatMap(p=>[p.c[0],p.c[p.c.length-1]])];
+  layerSync();
 }
 async function ensureDetail(id){
   if(!map||id in loaded)return;loaded[id]=null;const r=D.by[id];if(!r)return;
-  L.imageOverlay('img/r/'+id+'.jpg',r.relief,{pane:'relief2',className:'relief rr',interactive:false}).addTo(map);
+  r._rb=L.latLngBounds(r.relief);
+  r._img=L.imageOverlay(imgUrl('img/r/'+id),r.relief,{pane:'relief2',className:'relief',interactive:false});
+  layerSync();
   try{const res=await fetch('data/r/'+id+'.json');if(!res.ok)throw new Error(res.status);const d=await res.json();drawDetail(r,d);loaded[id]=d;if(S.view==='form'&&S.form)updLoc()}catch(e){delete loaded[id]}
 }
 const boundsOf=r=>L.latLngBounds([r.bb[0],r.bb[1]],[r.bb[2],r.bb[3]]);
 function initMap(base){
   mapw=$('.mapw');
-  map=L.map('map',{minZoom:4,maxZoom:17,zoomSnap:.5,zoomDelta:.5,wheelPxPerZoomLevel:100,maxBounds:[[33.8,23],[44.2,47.6]],maxBoundsViscosity:.9});
+  map=L.map('map',{minZoom:4,maxZoom:17,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:60,wheelDebounceTime:20,maxBounds:[[33.8,23],[44.2,47.6]],maxBoundsViscosity:.9});
   map.attributionControl.setPrefix(false);
   map.attributionControl.addAttribution('<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıcıları</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>');
   const Z={relief:200,relief2:205,tiles:250,water:300,borders:310,roads:350,pistes:400,lifts:410,pois:420,labels:450,agalar:600,resorts:620,listings:640,pick:660};
   for(const [n,z] of Object.entries(Z)){const p=map.createPane(n);p.style.zIndex=z;if(['relief','relief2','tiles','water','borders','roads','labels'].includes(n))p.style.pointerEvents='none'}
-  L.imageOverlay('img/tr.jpg',base.relief,{pane:'relief',className:'relief rtr',interactive:false}).addTo(map);
+  NAT=L.imageOverlay(imgUrl('img/tr'),base.relief,{pane:'relief',className:'relief',interactive:false}).addTo(map);
   if(base.lakes.length)L.polygon(base.lakes.map(x=>[x]),{pane:'water',className:'wt',interactive:false}).addTo(map);
-  L.polyline(base.borders,{pane:'borders',className:'pb',interactive:false}).addTo(map);
-  L.polygon(base.tr.map(x=>[x]),{pane:'borders',className:'trl',interactive:false,fill:false}).addTo(map);
+  L.polyline(base.borders,{pane:'borders',className:'pb',interactive:false,smoothFactor:1.5}).addTo(map);
+  L.polygon(base.tr.map(x=>[x]),{pane:'borders',className:'trl',interactive:false,fill:false,smoothFactor:1.5}).addTo(map);
   map.fitBounds([[35.9,26.1],[42.1,44.8]],{padding:[6,6]});
   for(const r of D.resorts)r._m=L.marker(r.p,{pane:'resorts',icon:resortIcon(r),title:r.ad,riseOnHover:true}).on('click',()=>openResort(r.id)).addTo(map);
   LG=L.layerGroup().addTo(map);AG=L.layerGroup().addTo(map);
   const zb=()=>{const z=map.getZoom();mapw.dataset.z=z<5?4:z<6?5:z<7.5?6:z<9?7:z<11?9:z<12.5?11:13};
   map.on('zoomend',zb);zb();
-  map.on('moveend',()=>{if(map.getZoom()<9)return;const vb=map.getBounds();for(const r of D.resorts)if(vb.intersects(L.latLngBounds(r.relief)))ensureDetail(r.id)});
+  map.on('moveend',()=>{
+    if(map.getZoom()>=9){const vb=map.getBounds();for(const r of D.resorts)if(vb.intersects(L.latLngBounds(r.relief)))ensureDetail(r.id)}
+    layerSync();declutterSoon();
+  });
   map.on('click',e=>{if(!S.picking||!S.form)return;setLoc(e.latlng.lat,e.latlng.lng);stopPick()});
   const me=$('#map');let mw=me.clientWidth,mh=me.clientHeight;
   const mapRO=new ResizeObserver(()=>{if(me.clientWidth===mw&&me.clientHeight===mh)return;mw=me.clientWidth;mh=me.clientHeight;map.invalidateSize({pan:false})});mapRO.observe(me);
+  const darkMQ=matchMedia('(prefers-color-scheme: dark)');if(darkMQ.addEventListener)darkMQ.addEventListener('change',themeSync);
+  const themeMO=new MutationObserver(themeSync);themeMO.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  applyLayers();
 }
 
 /* ---------- gezinme ---------- */
@@ -694,7 +886,7 @@ function setMe(n){
   changed();toast(`Hoş geldin ${n}.`);
   post('katil',{}).catch(()=>{});
 }
-function changed(){render();syncMap()}
+function changed(){render();syncMap();refreshTrip()}
 function start(){
   renderBar();
   if(!API.url||!API.k){render();return}
@@ -712,6 +904,8 @@ function toggleStreet(){
 
 /* ---------- olaylar ---------- */
 document.addEventListener('click',e=>{
+  const tb=$('#tripbox');if(!tb.hidden&&!e.target.closest('#tripbox')&&!e.target.closest('[data-act=trip]'))closeTrip();
+  const lp=$('#laypop');if(!lp.hidden&&!e.target.closest('.mapctl')){lp.hidden=true;$('#laybtn').setAttribute('aria-expanded','false')}
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,id=b.dataset.id;
   if(a==='open')openResort(id);
@@ -719,9 +913,16 @@ document.addEventListener('click',e=>{
   else if(a==='ilan'){const x=S.ilan[id];if(x){openListing(id);if(map)map.flyTo([+x.lat,+x.lon],Math.max(map.getZoom(),12.5),{duration:.6})}}
   else if(a==='center'){const x=S.ilan[id];if(x&&map){S.hl=id;syncMap();render();map.flyTo([+x.lat,+x.lon],Math.max(map.getZoom(),13),{duration:.6})}}
   else if(a==='vote')vote(b.dataset.k,id,+b.dataset.v);
-  else if(a==='sort'){S.sort=b.dataset.v;try{localStorage.setItem('ast-sort',S.sort)}catch(e){}render()}
-  else if(a==='preset')saveTrip({giris:'2026-12-31',cikis:'2027-01-03'});
-  else if(a==='tripfocus'){if(S.view!=='home')goHome();setTimeout(()=>{const el=$(b.id==='chip-n'?'#t-n':'#t-in');if(el){el.scrollIntoView({block:'center'});el.focus()}},30)}
+  else if(a==='sort'){S.sort=b.dataset.v;LS.set('ast-sort',S.sort);render()}
+  else if(a==='hsort'){S.hsort=b.dataset.v;LS.set('ast-hsort',S.hsort);render()}
+  else if(a==='tab'){S.tab=b.dataset.v;LS.set('ast-tab',S.tab);render();const tbs=$('.tabs');if(tbs&&$('#panel').scrollTop>tbs.offsetTop)$('#panel').scrollTop=tbs.offsetTop}
+  else if(a==='f'){const k=b.dataset.k;S.f[k]=!S.f[k];saveF();render();syncMap()}
+  else if(a==='ftur'){const k=b.dataset.k;S.f.tur[k]=!S.f.tur[k];if(!Object.values(S.f.tur).some(Boolean))S.f.tur[k]=true;saveF();render();syncMap()}
+  else if(a==='fclear'){if(b.dataset.v==='r'){S.f.buyuk=true;S.f.kar=S.f.hava=S.f.evli=false}else{S.f.butce=0;S.f.tur={...FDEF.tur};S.f.sigar=S.f.yakin=S.f.elen=false}saveF();render();syncMap()}
+  else if(a==='preset'){saveTrip({giris:'2026-12-31',cikis:'2027-01-03'});refreshTrip(true)}
+  else if(a==='trip'){if($('#tripbox').hidden)openTrip();else closeTrip()}
+  else if(a==='tripclose')closeTrip();
+  else if(a==='lay'){const lp2=$('#laypop');lp2.hidden=!lp2.hidden;$('#laybtn').setAttribute('aria-expanded',String(!lp2.hidden))}
   else if(a==='add')openForm({r:id||S.sel});
   else if(a==='edit')openForm({id});
   else if(a==='cancel'){const r=S.form&&(S.form.r||S.sel);stopPick();removePick();S.form=null;if(r&&D.by[r])openResort(r,{fly:false});else goHome()}
@@ -739,20 +940,27 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(t.id==='t-in')saveTrip({giris:t.value||null});
-  else if(t.id==='t-out')saveTrip({cikis:t.value||null});
-  else if(t.id==='t-n'){const n=parseInt(t.value,10);saveTrip({kisi:n>0&&n<100?n:null})}
+  if(t.id==='t-in'){saveTrip({giris:t.value||null});refreshTrip(true)}
+  else if(t.id==='t-out'){saveTrip({cikis:t.value||null});refreshTrip(true)}
+  else if(t.id==='t-n'){const n=parseInt(t.value,10);saveTrip({kisi:n>0&&n<100?n:null});refreshTrip(true)}
+  else if(t.id==='f-bud'){saveF();render();syncMap()}
+  else if(t.dataset&&t.dataset.lay){S.lay[t.dataset.lay]=t.checked;LS.set('ast-lay',JSON.stringify(S.lay));applyLayers()}
   else if(t.id==='my-il')saveIl(t.value);
   else if(t.id==='f-r'&&S.form){S.form.r=D.by[t.value]?t.value:null;const e2=$('#locinfo');if(e2)e2.textContent=locText()}
 });
 document.addEventListener('input',e=>{
+  if(e.target.id==='f-bud'){const t=e.target;S.f.butce=BUD[+t.value]||0;const l=$('#bud-l');if(l)l.textContent=S.f.butce?'en fazla '+tl(S.f.butce):'sınırsız';t.style.setProperty('--p',(t.value/(BUD.length-1)*100).toFixed(0)+'%');syncMap();return}
   if(e.target.id!=='f-url')return;const u=e.target.value;
   const pick=/airbnb\./i.test(u)?'airbnb':/booking\.com|hotels\.com|trivago|etstur|tatilbudur|jolly/i.test(u)?'otel':null;
   if(pick){const r=document.querySelector(`input[name=tur][value=${pick}]`);if(r)r.checked=true}
 });
 document.addEventListener('submit',e=>{if(e.target.id==='fm'){e.preventDefault();saveForm()}else if(e.target.id==='whof'){e.preventDefault();setMe($('#who-n').value)}});
-document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('more'))S.more=e.target.open},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.picking)stopPick()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.picking)stopPick();closeTrip();const lp=$('#laypop');if(!lp.hidden){lp.hidden=true;$('#laybtn').setAttribute('aria-expanded','false')}});
+/* listede gezinen evin fiyat etiketini haritada işaretle */
+let hovId=null;
+document.addEventListener('mouseover',e=>{const h=e.target.closest&&e.target.closest('[data-h]'),id=h?h.dataset.h:null;if(id===hovId)return;
+  if(hovId&&MK[hovId]&&MK[hovId].getElement())MK[hovId].getElement().classList.remove('hov');
+  hovId=id;if(id&&MK[id]&&MK[id].getElement())MK[id].getElement().classList.add('hov')});
 
 /* ---------- açılış ---------- */
 if(!window.L){$('#pv').innerHTML='<section class="sec"><h2>Nereye gidiyoruz?</h2><p class="lead">Harita kütüphanesi yüklenemedi. Sayfayı yenilemeyi dene.</p></section>'}
