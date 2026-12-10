@@ -24,8 +24,9 @@ E-Tablosunda duruyor. Arkadaşların hiçbir hesaba ihtiyaç duymaz.
 1. Gmail hesabıyla <https://sheets.new> → boş tabloya **Agalar Ski Trip** adını ver.
 2. **Uzantılar → Apps Script** → açılan editördeki kodu sil, `apps-script/Code.gs` içeriğini yapıştır → **Kaydet**.
 3. Üstteki fonksiyon listesinden `kurulum` seç → **Çalıştır** → izin ekranında hesabını seç →
-   "Google bu uygulamayı doğrulamadı" uyarısında **Gelişmiş → ...(güvenli değil) sayfasına git → İzin ver**
-   (uygulama senin kendi kodun; yalnızca bu tabloya ve oluşturacağı yedek tablosuna erişir).
+   "Google bu uygulamayı doğrulamadı" uyarısında **Gelişmiş → ...(güvenli değil) sayfasına git → İzin ver**.
+   İzin ekranında iki madde olmalı: *yalnızca bu e-tablo* (kodun başındaki `@OnlyCurrentDoc`) ve *sen yokken
+   çalışma* (saatlik yedek için). "Tüm e-tabloların" yazıyorsa onaylama: kod değişmiş demektir.
 4. **Dağıt → Yeni dağıtım** → tür: **Web uygulaması** · Yürütme: **Ben** · Erişimi olanlar: **Herkes** → **Dağıt** →
    çıkan **Web uygulaması URL'sini** (`.../exec`) kopyala.
 5. Bu URL'yi `docs/config.js` içine yaz (`api: '...'`) ve push et (ya da Claude'a ver). Agalara E-Tablo'nun
@@ -37,8 +38,10 @@ E-Tablosunda duruyor. Arkadaşların hiçbir hesaba ihtiyaç duymaz.
 
 1. **Kayıt sayfası:** her ekleme, oy, silme, tarih değişikliği kim yaptıysa adıyla ve tam veriyle eklenir; site bu sayfayı hiç silmez.
 2. **Silme geri alınabilir:** "Sil" satırı kaldırmaz, `Evler` sayfasındaki `silindi` sütununu doldurur. Geri almak = o hücreyi boşalt.
-3. **Saatlik anlık görüntü:** değişiklik varsa tüm veri ayrı bir **"Agalar Ski Trip — yedekler"** tablosuna yeni satır olarak yazılır.
+3. **Saatlik anlık görüntü:** değişiklik varsa tüm veri aynı tablodaki **Yedekler** sayfasına yeni satır olarak yazılır
+   (ayrı dosya yok; kod yalnızca bu tabloya erişebiliyor). Kayıt ve Yedekler sayfaları elle değiştirilince uyarı verir.
    Geri yüklemek: Apps Script'te `geriYukle` fonksiyonu (varsayılan son satır; önce mevcut hali de yedekler).
+   Dosyanın tamamı silinirse Drive çöp kutusunda 30 gün durur.
 4. **Google'ın sürüm geçmişi:** Dosya → Sürüm geçmişi.
 
 ## Veri yapısı (E-Tablo sayfaları — sütun sırasını değiştirme)
