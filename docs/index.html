@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agalar S*KI Trip</title>
-<meta name="description" content="Agalarla yılbaşı kayak planı: Türkiye'deki kayak merkezleri, evler, kişi başı fiyatlar ve oylar tek haritada.">
+<meta name="description" content="Agalarla yılbaşı kayak planı: Türkiye'deki kayak merkezleri ve bulduğumuz evler tek haritada.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AGALAR S*KI TRIP">
-<meta property="og:description" content="Kayak merkezleri, evler, kişi başı fiyatlar ve oylar tek haritada.">
+<meta property="og:description" content="Kayak merkezleri ve bulduğumuz evler tek haritada.">
 <meta property="og:image" content="https://oguzzkk.github.io/agalar-ski-trip/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,6 +45,7 @@ a{color:inherit}
 .chip{border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px;cursor:pointer;min-height:36px;white-space:nowrap}
 .chip:hover{border-color:var(--ink)}
 .conn{font-size:13px;color:var(--mut);white-space:nowrap}
+.conn[data-s=err]{color:#b45309;font-weight:600}
 .conn[data-s=on]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1e9e4a;margin-right:6px;vertical-align:1px}
 .cta{background:var(--or);color:#fff;border:0;border-radius:8px;font-weight:700;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
 .cta:hover{filter:brightness(1.07)}
@@ -257,7 +258,7 @@ h4.mt{margin-top:16px}
 .bd em{font-style:normal;color:var(--mut);font-size:14px}
 .bdl{background:none;border:0;padding:0;font:700 21px/1.15 'Barlow Condensed',sans-serif;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
 .bdl:hover{text-decoration-color:var(--or)}
-.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px 9px;font:700 19px/1 'Barlow Condensed',sans-serif;color:var(--mut);cursor:pointer;min-height:48px;white-space:nowrap}
 .tabs button b{font:600 13px/1 Barlow,sans-serif;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--card);color:var(--mut);font-variant-numeric:tabular-nums}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--or)}
@@ -293,9 +294,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .app{grid-template-columns:1fr;grid-template-rows:50svh minmax(0,1fr)}
 #panel{border-left:0;border-top:1px solid var(--line)}
 .bar{padding:8px 16px}.bar h1{font-size:24px}
-.bar #addbtn{order:1;min-height:38px;padding:7px 12px}.chips{order:2;flex-basis:100%}
+.bar #addbtn{order:1;min-height:38px;padding:7px 12px}
 .chip{font-size:14px;padding:5px 10px}
-.conn{display:none}
+.conn{order:2;flex-basis:100%;white-space:normal}.conn[data-s=on],.conn[data-s=wait]{display:none}
 .sec{padding:16px}
 h2{font-size:30px}
 .legend{bottom:18px}
@@ -306,20 +307,17 @@ h2{font-size:30px}
 <body>
 <header class="bar">
   <h1 aria-label="Agalar Ski Trip">AGALAR <span class="ski">S<i class="cens" aria-hidden="true">*</i>KI</span> TRIP</h1>
-  <div class="chips"><button class="chip" id="chip-date" data-act="trip" aria-haspopup="dialog">Tarih?</button><button class="chip" id="chip-n" data-act="trip" aria-haspopup="dialog">Kaç kişi?</button><button class="chip me" id="chip-me" data-act="who" hidden>Sen kimsin?</button></div>
   <span class="conn" id="conn" data-s="wait">Bağlanıyor…</span>
   <button class="cta" id="addbtn" data-act="add">+ Ev ekle</button>
-  <div id="tripbox" class="pop" role="dialog" aria-label="Tarih ve kişi sayısı" hidden></div>
 </header>
 <main class="app">
   <div class="mapw" data-z="5">
     <div id="map" role="application" aria-label="Kayak merkezleri haritası"></div>
     <div id="pickhint" hidden><span>Evin yerine haritada dokun</span><button type="button" data-act="pickcancel">Vazgeç</button></div>
-    <div class="mapctl"><button type="button" class="mapbtn" id="stbtn" data-act="street" aria-pressed="false">Sokak haritası</button><button type="button" class="mapbtn" id="laybtn" data-act="lay" aria-expanded="false">Katmanlar</button>
-      <div class="laypop" id="laypop" hidden><label><input type="checkbox" data-lay="ag" checked>Agaların illeri</label><label><input type="checkbox" data-lay="otel" checked>Oteller (OSM)</label><label><input type="checkbox" data-lay="yer" checked>Köy ve zirve adları</label></div></div>
+    <div class="mapctl"><button type="button" class="mapbtn" id="stbtn" data-act="street" aria-pressed="false">Sokak haritası</button></div>
     <div class="legend" aria-label="Harita anahtarı"><span><i style="background:#1e9e4a"></i>Çok kolay</span><span><i style="background:#1f6fd6"></i>Kolay</span><span><i style="background:#d7262e"></i>Orta</span><span><i style="background:#14171b"></i>Zor</span><span><i style="background:#121519;height:2px"></i>Lift</span><span><i style="background:#5b6878;width:8px;height:8px;border-radius:50%"></i>Otel</span></div>
   </div>
-  <aside id="panel" aria-label="Plan paneli"><div id="pv"><section class="sec"><h2>Nereye gidiyoruz?</h2><p class="lead">Harita yükleniyor…</p></section></div></aside>
+  <aside id="panel" aria-label="Merkezler ve evler"><div id="pv"><section class="sec"><p class="lead">Harita yükleniyor…</p></section></div></aside>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -340,80 +338,36 @@ const TUR={airbnb:'Airbnb',otel:'Otel',diger:'Diğer'};
 const TIP={toplam:'Toplam fiyat',gecelik:'Gecelik, tüm ev',kisi:'Kişi başı gecelik'};
 const TOUR={hotel:'Otel',chalet:'Dağ evi',guest_house:'Pansiyon',hostel:'Hostel',apartment:'Apart',motel:'Motel',alpine_hut:'Dağ kulübesi'};
 const LEFT=new Set(['konakli','bitlis','ovacik']);
-const PAL=['#1f6fd6','#c0262d','#1e8a45','#7c4dcc','#c25e00','#0f7f7f','#b8336f','#4b5563'];
-const IC={up:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-dn:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
-out:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L4.5 11.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
-const D={resorts:[],by:{},iller:[],il:{}};
-const S={view:'home',sel:null,hl:null,pend:null,sort:'oy',more:false,ilan:{},votes:{},agalar:{},trip:{},me:'',who:false,ready:false,busy:0,conn:'wait',form:null,picking:false,street:false};
-let map=null,mapw=null,LG=null,AG=null,pickM=null,street=null;
+const IC={out:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L4.5 11.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const D={resorts:[],by:{}};
+const S={view:'home',sel:null,hl:null,pend:null,ilan:{},ready:false,busy:0,conn:'wait',cerr:'',form:null,picking:false,street:false};
+let map=null,mapw=null,LG=null,pickM=null,street=null;
 const loaded={};
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}};
-S.sort=LS.get('ast-sort')||'oy';S.me=LS.get('ast-me')||'';
+/* isim sorulmuyor; E-Tablo'daki Kayıt sayfasında kayıtların hangi cihazdan geldiği ayrılsın diye görünmez bir cihaz etiketi gider */
+const WHO=(()=>{let d=LS.get('ast-me')||LS.get('ast-dev');if(!d){d='cihaz-'+Math.random().toString(36).slice(2,6);LS.set('ast-dev',d)}return d})();
 /* sunucu adresi config.js'de; erişim kodu paylaşım linkinde (?k=) ve bu cihazda hatırlanır */
 const API={url:'',k:''};
 {const q=new URLSearchParams(location.search),c=window.AST_CONFIG||{};API.url=/^https:\/\/|^http:\/\/localhost/.test(c.api||'')?c.api:'';const k=(q.get('k')||'').trim();if(k)LS.set('ast-k',k);API.k=k||LS.get('ast-k')||'';if(!API.url)S.conn='off';else if(!API.k)S.conn='kod'}
-const shareLink=()=>location.origin+location.pathname+'?k='+encodeURIComponent(API.k);
-/* filtreler ve katmanlar: kişiye özel, bu cihazda hatırlanır */
-const BUD=[750,1000,1500,2000,2500,3000,4000,5000,7500,0];/* 0 = sınırsız, kaydırıcının en sağı */
-const FDEF={buyuk:true,kar:false,hava:false,evli:false,butce:0,tur:{airbnb:true,otel:true,diger:true},sigar:false,yakin:false,elen:false};
-const jget=(k,d)=>{try{const v=JSON.parse(LS.get(k)||'null');return v&&typeof v==='object'&&!Array.isArray(v)?v:d}catch(e){return d}};
-S.f={...FDEF,...jget('ast-f',{})};S.f.tur={...FDEF.tur,...(S.f.tur||{})};if(!BUD.includes(S.f.butce))S.f.butce=0;
-S.lay={ag:true,otel:true,yer:true,...jget('ast-lay',{})};
-S.tab=['merkez','ev','aga'].includes(LS.get('ast-tab'))?LS.get('ast-tab'):'merkez';
-S.hsort=['oy','fiyat','pist'].includes(LS.get('ast-hsort'))?LS.get('ast-hsort'):'oy';
-const saveF=()=>LS.set('ast-f',JSON.stringify(S.f));
+/* bu cihazda hatırlanır: açık sekme ve küçük merkezlerin gösterilip gösterilmediği */
+S.tab=LS.get('ast-tab')==='ev'?'ev':'merkez';
+S.all=LS.get('ast-all')==='1';
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const imgUrl=b=>b+(isDark()?'-d':'')+'.webp';
 
-const pd=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const fdate=s=>{const d=pd(s);return d?d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):''};
-const nights=()=>{const a=pd(S.trip.giris),b=pd(S.trip.cikis);if(!a||!b)return null;const n=Math.round((b-a)/864e5);return n>0&&n<60?n:null};
-const grp=()=>{const n=Math.round(+S.trip.kisi);return n>0&&n<100?n:null};
 const ilFirst=s=>String(s).split(' · ')[0];
 const listingsOf=id=>Object.values(S.ilan).filter(x=>x.r===id);
 const nearest=p=>D.resorts.reduce((b,r)=>!b||hav(r.p,p)<hav(b.p,p)?r:b,null);
 const r1=v=>Math.round(v*10)/10;
 function slopeKm(id,p){const r=D.by[id];if(!r)return null;const e=r._ends;return r1(e&&e.length?Math.min(...e.map(q=>hav(q,p))):hav(r.p,p))}
-function price(x){
-  const n=nights(),N=grp(),cap=Math.round(+x.kap)>0?Math.round(+x.kap):null,P=+x.fiyat;
-  const o={ppn:null,ppt:null,tot:null,cap,N,n,fits:!(cap&&N&&cap<N)};
-  if(!(P>0))return o;
-  const ppl=cap&&N?Math.min(cap,N):(cap||N||null);
-  if(x.fiyatTip==='kisi'){o.ppn=P;o.ppt=n?P*n:null;o.tot=n&&N?P*n*N:null}
-  else if(x.fiyatTip==='gecelik'){o.ppn=ppl?P/ppl:null;o.tot=n?P*n:null;o.ppt=o.tot!=null&&ppl?o.tot/ppl:null}
-  else{o.tot=P;o.ppt=ppl?P/ppl:null;o.ppn=o.ppt!=null&&n?o.ppt/n:null}
-  return o;
-}
-function tally(k,id){const up=[],dn=[];for(const [u,v] of Object.entries(S.votes)){const x=v&&v[k]&&v[k][id];if(x===1)up.push(u);else if(x===-1)dn.push(u)}return {up,dn,s:up.length-dn.length}}
-const nm=u=>String(u||'')||'Bir aga';
-const people=()=>[...new Set([...Object.keys(S.agalar),...Object.keys(S.votes),...Object.values(S.ilan).map(x=>x.by)])].filter(Boolean).sort((a,b)=>a.localeCompare(b,'tr'));
-const ini=u=>{const p=nm(u).trim().split(/\s+/);return ((p[0]||'?')[0]+((p[1]||'')[0]||'')).toLocaleUpperCase('tr')};
-const hue=u=>{let h=0;for(const c of String(u))h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
-const av=u=>`<span class="av" style="background:${hue(u)}" title="${esc(nm(u))}">${esc(ini(u))}</span>`;
-const rActive=r=>{const t=tally('r',r.id);return listingsOf(r.id).length>0||t.up.length>0||t.dn.length>0};
-function rVis(r){
-  if(S.sel===r.id)return true;
-  if(S.f.buyuk&&r.tier!==1&&!rActive(r))return false;
-  if(S.f.kar&&!(r.zirve>=2000))return false;
-  if(S.f.hava&&!(r.hava&&r.hava[0]&&r.hava[0].km<=50))return false;
-  if(S.f.evli&&!listingsOf(r.id).length)return false;
-  return true;
-}
-function hVis(x){
-  if(S.hl===x.id)return true;
-  const r=D.by[x.r];if(r&&!rVis(r))return false;
-  const p=price(x);
-  if(!S.f.tur[TUR[x.tur]?x.tur:'diger'])return false;
-  if(S.f.butce&&p.ppn!=null&&p.ppn>S.f.butce)return false;
-  if(S.f.sigar&&!p.fits)return false;
-  if(S.f.yakin&&!(x.km!=null&&+x.km<=5))return false;
-  if(S.f.elen&&tally('i',x.id).s<0)return false;
-  return true;
-}
-const hcmp={oy:(a,b)=>lsort(a,b),fiyat:(a,b)=>(price(a).ppn??1e12)-(price(b).ppn??1e12),pist:(a,b)=>(a.km??1e9)-(b.km??1e9)};
-const avgKm=r=>{const ps=Object.values(S.agalar).map(a=>a&&D.il[a.il]).filter(Boolean);return ps.length?ps.reduce((s,p)=>s+hav(p,r.p),0)/ps.length:null};
-const elevTxt=r=>r.taban&&r.zirve?`${nf.format(r.taban)}–${nf.format(r.zirve)} m`:'';
+const TIPK={toplam:'toplam',gecelik:'gecelik, tüm ev',kisi:'kişi başı / gece'};
+const tipOf=x=>TIP[x.fiyatTip]?x.fiyatTip:'toplam';
+const capOf=x=>Math.round(+x.kap)>0?Math.round(+x.kap):null;
+const byNew=(a,b)=>(+b.at||0)-(+a.at||0);
+const turOf=u=>/airbnb\.|abnb\.me/i.test(u)?'airbnb':/booking\.com|hotels\.com|trivago|etstur|tatilbudur|jolly/i.test(u)?'otel':null;
+const rActive=r=>listingsOf(r.id).length>0;
+/* haritayı sade tutmak için küçük merkezler gizli; içinde ev olan ya da açılan merkez her zaman görünür */
+function rVis(r){return S.sel===r.id||S.all||r.tier===1||rActive(r)}
 let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},3600)}
 
 /* ---------- panel ---------- */
@@ -421,107 +375,46 @@ function connText(){
   if(S.conn==='off')return 'Veri sunucusu kurulmadı';
   if(S.conn==='kod')return 'Erişim kodu yok';
   if(S.conn==='wait')return 'Bağlanıyor…';
-  if(S.conn==='err')return 'Bağlantı yok, deneniyor';
+  if(S.conn==='err')return `Bağlantı yok${S.cerr?` (${S.cerr})`:''}, tekrar deneniyor`;
   return S.busy?'Kaydediliyor…':'Canlı';
 }
-const live=()=>S.conn==='on'||S.conn==='err';
 function renderBar(){
-  const n=nights(),N=grp();
-  $('#chip-date').textContent=S.trip.giris&&S.trip.cikis?`${fdate(S.trip.giris)} → ${fdate(S.trip.cikis)}${n?` · ${n} gece`:''}`:'Tarih?';
-  $('#chip-n').textContent=N?`${N} kişi`:'Kaç kişi?';
-  const m=$('#chip-me');m.hidden=!live();m.textContent=S.me||'Sen kimsin?';
   const c=$('#conn');c.textContent=connText();c.dataset.s=S.conn==='on'&&!S.busy?'on':S.conn;
   $('#addbtn').hidden=S.view==='form';
 }
-function voteBtns(k,id){
-  const t=tally(k,id),m=S.votes[S.me]&&S.votes[S.me][k]&&S.votes[S.me][k][id];
-  return `<button class="vb up${m===1?' on':''}" data-act="vote" data-k="${k}" data-id="${esc(id)}" data-v="1" aria-pressed="${m===1}">${IC.up}<span>Varım</span><b>${t.up.length}</b></button>`+
-  `<button class="vb dn${m===-1?' on':''}" data-act="vote" data-k="${k}" data-id="${esc(id)}" data-v="-1" aria-pressed="${m===-1}">${IC.dn}<span>Olmaz</span><b>${t.dn.length}</b></button>`+
-  (t.up.length?`<span class="avs" aria-label="Varım diyenler">${t.up.map(av).join('')}</span>`:'');
-}
-function ranked(){
-  const info=new Map(D.resorts.map(r=>{const L=listingsOf(r.id);const c=L.map(x=>price(x).ppn).filter(v=>v!=null);return [r.id,{t:tally('r',r.id),n:L.length,min:c.length?Math.min(...c):null,avg:avgKm(r)}]}));
-  const base=(a,b)=>(a.tier-b.tier)||(b.pistKm-a.pistKm);
-  const I=id=>info.get(id);
-  const cmp={oy:(a,b)=>(I(b.id).t.s-I(a.id).t.s)||(I(b.id).n-I(a.id).n)||base(a,b),
-    fiyat:(a,b)=>((I(a.id).min??1e12)-(I(b.id).min??1e12))||(I(b.id).t.s-I(a.id).t.s)||base(a,b),
-    yakin:(a,b)=>((I(a.id).avg??1e12)-(I(b.id).avg??1e12))||base(a,b)};
-  return {arr:D.resorts.slice().sort(cmp[S.sort]||cmp.oy),I};
-}
-function row(r,I){
-  const x=I(r.id),ap=r.hava&&r.hava[0];
+const ranked=()=>{const n=r=>listingsOf(r.id).length;return D.resorts.slice().sort((a,b)=>(n(b)-n(a))||(a.tier-b.tier)||(b.pistKm-a.pistKm))};
+function row(r){
+  const n=listingsOf(r.id).length,ap=r.hava&&r.hava[0];
   const bits=[r.pistKm?`${kmf(r.pistKm)} km pist`:'pist çizili değil',`${r.lift} lift`,r.zirve?`zirve ${nf.format(r.zirve)} m`:'',ap?`${esc(ap.iata)} ${nf.format(ap.km)} km`:''].filter(Boolean).join(' · ');
-  return `<button class="rrow" data-act="open" data-id="${r.id}"><span class="rn"><b>${esc(r.ad)}</b><em>${esc(r.il)}</em></span><span class="rs2">${bits}</span>`+
-  `<span class="rm">${x.n?`<span class="pill or">${x.n} ev${x.min!=null?` · en ucuz ${tl(x.min)}/gece`:''}</span>`:''}${x.avg!=null?`<span class="pill">agalara ort. ${nf.format(x.avg)} km</span>`:''}${x.t.up.length?`<span class="avs">${x.t.up.map(av).join('')}</span>`:''}${x.t.dn.length?`<span class="pill dn">${x.t.dn.length} olmaz</span>`:''}</span></button>`;
+  return `<button class="rrow" data-act="open" data-id="${r.id}"><span class="rn"><b>${esc(r.ad)}</b><em>${esc(r.il)}</em></span><span class="rs2">${bits}</span>${n?`<span class="rm"><span class="pill or">${n} ev</span></span>`:''}</button>`;
 }
 function hrow(x){
-  const p=price(x),r=D.by[x.r],t=tally('i',x.id),tur=TUR[x.tur]?x.tur:'diger';
-  const sub=[r?r.ad:'',x.km!=null&&isFinite(+x.km)?`pistlere ${kmf(+x.km)} km`:'',p.cap?`${p.cap} kişilik`:'',p.ppn!=null?'kişi başı/gece':TIP[TIP[x.fiyatTip]?x.fiyatTip:'toplam'].toLowerCase()].filter(Boolean).join(' · ');
-  return `<button class="rrow hrow" data-act="ilan" data-id="${esc(x.id)}" data-h="${esc(x.id)}"><span class="rn"><span class="ty ${tur}">${TUR[tur]}</span><b>${esc(x.baslik||'Ev')}</b></span><span class="pp">${p.ppn!=null?tl(p.ppn):tl(+x.fiyat)}</span>`+
-  `<span class="rs2">${esc(sub)}${p.fits?'':' · <span class="wn">herkes sığmaz</span>'}</span>${t.up.length||t.dn.length?`<span class="rm">${t.up.length?`<span class="avs">${t.up.map(av).join('')}</span>`:''}${t.dn.length?`<span class="pill dn">${t.dn.length} olmaz</span>`:''}</span>`:''}</button>`;
+  const r=D.by[x.r],tur=TUR[x.tur]?x.tur:'diger',cap=capOf(x);
+  const sub=[r?r.ad:'',x.km!=null&&isFinite(+x.km)?`pistlere ${kmf(+x.km)} km`:'',cap?`${cap} kişilik`:'',TIPK[tipOf(x)]].filter(Boolean).join(' · ');
+  return `<button class="rrow hrow" data-act="ilan" data-id="${esc(x.id)}" data-h="${esc(x.id)}"><span class="rn"><span class="ty ${tur}">${TUR[tur]}</span><b>${esc(x.baslik||'Ev')}</b></span><span class="pp">${tl(+x.fiyat)}</span><span class="rs2">${esc(sub)}</span></button>`;
 }
-const onboard=()=>`<div class="empty m"><b>Henüz ev yok.</b><ol class="steps"><li>Üstteki tarih ve kişi düğmesinden planı gir.</li><li>Bir merkezi aç, “Airbnb'de ara” ile bak.</li><li>Beğendiğini “+ Ev ekle” ile haritaya iğnele; herkes oy versin.</li></ol></div>`;
-function vBoard(){
-  const rv=D.resorts.map(r=>({r,t:tally('r',r.id)})).filter(o=>o.t.up.length||o.t.dn.length).sort((a,b)=>(b.t.s-a.t.s)||(b.t.up.length-a.t.up.length));
-  const hv=Object.values(S.ilan).map(x=>({x,t:tally('i',x.id)})).filter(o=>o.t.s>0).sort((a,b)=>(b.t.s-a.t.s)||((price(a.x).ppn??1e12)-(price(b.x).ppn??1e12)));
-  const ppl=people(),voted=new Set(Object.entries(S.votes).filter(([u,v])=>v&&v.r&&Object.values(v.r).some(Boolean)).map(([u])=>u)),wait=ppl.filter(u=>!voted.has(u));
-  const rows=[];
-  if(rv.length){
-    const top=rv[0],tie=rv.filter(o=>o.t.s===top.t.s&&o.t.up.length===top.t.up.length);
-    rows.push(`<div class="bd"><span>${tie.length>1?'Berabere':'Önde'}</span><div>${tie.slice(0,3).map(o=>`<button class="bdl" data-act="open" data-id="${o.r.id}">${esc(o.r.ad)}</button>`).join(', ')} <em>${top.t.up.length} varım${top.t.dn.length?` · ${top.t.dn.length} olmaz`:''}</em></div></div>`);
-  }
-  if(hv.length){const h=hv[0],pp=price(h.x).ppn;rows.push(`<div class="bd"><span>Gözde ev</span><div><button class="bdl" data-act="ilan" data-id="${esc(h.x.id)}">${esc(h.x.baslik||'Ev')}</button> <em>${pp!=null?tl(pp)+' kişi başı/gece · ':''}${h.t.up.length} varım</em></div></div>`)}
-  if(rv.length&&wait.length)rows.push(`<div class="bd"><span>Oy bekleniyor</span><div>${wait.map(esc).join(', ')}</div></div>`);
-  const need=!nights()?'Tarihleri':!grp()?'Kişi sayısını':'';
-  return `<section class="sec top"><h2>Nereye gidiyoruz?</h2>${rows.length?`<div class="bds">${rows.join('')}</div>`:`<p class="lead" style="margin:0">Henüz oy yok. Bir merkeze dokun, beğendiysen “Varım” de; oylar geldikçe burası karar tablosuna döner.</p>`}
-  ${need&&live()?`<button class="ghost wide" data-act="trip">${need} gir: fiyatlar kişi başı geceye çevrilsin</button>`:''}
-  ${S.conn==='off'?`<div class="box">Ortak liste için veri sunucusu henüz bağlanmadı; harita ve merkez bilgileri yine de çalışıyor.</div>`:''}
-  ${S.conn==='kod'?`<div class="box">Evleri ve oyları görmek için agalara gönderilen linkle aç (sonunda <b>?k=</b> olan link). Bir kez açınca bu cihaz hatırlar.</div>`:''}</section>`;
+const onboard=()=>`<div class="empty m"><b>Henüz ev yok.</b><ol class="steps"><li>Merkezler sekmesinden bir merkezi aç, “Airbnb'de ara” ile bak.</li><li>Beğendiğin evi “+ Ev ekle” ile linki ve fiyatıyla haritaya iğnele; herkes görür.</li></ol></div>`;
+function vNote(){
+  if(S.conn==='off')return `<section class="sec"><div class="box" style="margin:0">Ortak liste için veri sunucusu henüz bağlanmadı; harita ve merkez bilgileri yine de çalışıyor.</div></section>`;
+  if(S.conn==='kod')return `<section class="sec"><div class="box" style="margin:0">Evleri görmek ve eklemek için agalara gönderilen linkle aç (sonunda <b>?k=</b> olan link). Bir kez açınca bu cihaz hatırlar.</div></section>`;
+  return '';
 }
 function vTabs(){
-  const all=Object.values(S.ilan),hv=all.filter(hVis).length;
-  const T=[['merkez','Merkezler',D.resorts.filter(rVis).length],['ev','Evler',hv===all.length?hv:`${hv}/${all.length}`],['aga','Agalar',people().length]];
+  const T=[['merkez','Merkezler',D.resorts.filter(rVis).length],['ev','Evler',Object.keys(S.ilan).length]];
   return `<div class="tabs" role="tablist">${T.map(([k,l,n])=>`<button role="tab" aria-selected="${S.tab===k}" data-act="tab" data-v="${k}">${l}<b>${n}</b></button>`).join('')}</div>`;
 }
-const fchip=(k,l)=>`<button class="fc" data-act="f" data-k="${k}" aria-pressed="${!!S.f[k]}">${l}</button>`;
-const sortCtl=(cur,act,opts)=>`<div class="sort" role="group" aria-label="Sıralama">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
 function vMerkez(){
-  const {arr,I}=ranked(),vis=arr.filter(rVis),hid=arr.length-vis.length,hasAg=Object.values(S.agalar).some(a=>a&&D.il[a.il]);
-  return `<section class="sec fsec"><div class="fcs">${fchip('buyuk','Sadece büyükler')}${fchip('kar','Zirve 2.000 m+')}${fchip('hava','Havalimanı ≤ 50 km')}${fchip('evli','Ev eklenmiş')}</div>
-  <div class="sh" style="margin:12px 0 0"><span class="cnt">${vis.length} merkez${hid?` · ${hid} gizli`:''}</span>${sortCtl(S.sort,'sort',[['oy','Gözde'],['fiyat','Ucuz ev'],['yakin','Yakın']])}</div>
-  ${S.sort==='yakin'&&!hasAg?`<p class="hint">“Yakın” için Agalar sekmesinden illerinizi seçin.</p>`:''}</section>
-  <div class="list">${vis.length?vis.map(r=>row(r,I)).join(''):`<div class="empty m">Bu filtrelerle merkez kalmadı. <button class="lnk" data-act="fclear" data-v="r">Filtreleri temizle</button></div>`}</div>`;
+  const arr=ranked(),vis=arr.filter(rVis),hid=arr.length-vis.length;
+  const more=hid?`${hid} küçük merkezi de göster`:S.all?'Sadece büyük merkezleri göster':'';
+  return `<div class="list">${vis.map(row).join('')}${more?`<p class="hint" style="margin:12px 0 8px"><button class="lnk" data-act="all">${more}</button></p>`:''}</div>`;
 }
 function vEv(){
-  const all=Object.values(S.ilan),vis=all.filter(hVis).sort(hcmp[S.hsort]||hcmp.oy),bi=Math.max(0,BUD.indexOf(S.f.butce||0));
-  const fOn=S.f.butce||S.f.sigar||S.f.yakin||S.f.elen||Object.values(S.f.tur).some(v=>!v);
-  return `<section class="sec fsec"><label class="bud" for="f-bud"><span>Bütçe: <b id="bud-l">${S.f.butce?`en fazla ${tl(S.f.butce)}`:'sınırsız'}</b> kişi başı / gece</span><input type="range" id="f-bud" min="0" max="${BUD.length-1}" step="1" value="${bi}" style="--p:${(bi/(BUD.length-1)*100).toFixed(0)}%"></label>
-  ${S.f.butce&&(!nights()||!grp())?`<p class="hint" style="margin:-6px 0 10px">Bütçe tam çalışsın diye tarih ve kişi sayısını gir; şimdilik kişi başı fiyatı hesaplanamayan evler gizlenmiyor.</p>`:''}
-  <div class="fcs">${Object.keys(TUR).map(k=>`<button class="fc" data-act="ftur" data-k="${k}" aria-pressed="${!!S.f.tur[k]}">${TUR[k]}</button>`).join('')}${fchip('sigar','Herkes sığıyor')}${fchip('yakin','Pistlere ≤ 5 km')}${fchip('elen','Elenenleri gizle')}</div>
-  <div class="sh" style="margin:12px 0 0"><span class="cnt">${vis.length} ev${all.length-vis.length?` · ${all.length-vis.length} gizli`:''}${fOn?`<button class="lnk" data-act="fclear" data-v="h">temizle</button>`:''}</span>${sortCtl(S.hsort,'hsort',[['oy','Gözde'],['fiyat','Ucuz'],['pist','Piste yakın']])}</div></section>
-  <div class="list">${vis.length?vis.map(hrow).join(''):all.length?`<div class="empty m">Bu filtrelerle ev kalmadı. <button class="lnk" data-act="fclear" data-v="h">Filtreleri temizle</button></div>`:onboard()}</div>`;
-}
-function vAga(){
-  const ppl=people(),mine=S.agalar[S.me]&&S.agalar[S.me].il||'',dis=live()&&S.ready?'':' disabled';
-  const st=u=>{const v=S.votes[u]||{};return {oy:Object.values(v.r||{}).filter(Boolean).length+Object.values(v.i||{}).filter(Boolean).length,ev:Object.values(S.ilan).filter(x=>x.by===u).length}};
-  return `<section class="sec">${S.me&&live()?`<label class="fl">${esc(S.me)}, hangi ilden geliyorsun?<select id="my-il"${dis}><option value="">Seç</option>${D.iller.map(i=>`<option value="${esc(i.n)}"${mine===i.n?' selected':''}>${esc(i.n)}</option>`).join('')}</select></label>`:''}
-  ${ppl.length?`<ul class="ag">${ppl.map(u=>{const a=S.agalar[u],x=st(u);return `<li>${av(u)}<span>${esc(u)}${u===S.me?'<i class="me">sen</i>':''}</span><em>${a&&D.il[a.il]?esc(a.il):'il yok'} · ${x.oy} oy · ${x.ev} ev</em></li>`}).join('')}</ul>`:`<p class="hint">Henüz kimse katılmadı.</p>`}
-  <p class="hint">İller seçilince haritada kimin nereden geldiği görünür, her merkezde agalara uzaklık çıkar ve “Yakın” sıralaması çalışır.</p>
-  ${live()?`<div class="share"><code>${esc(shareLink())}</code><button class="ghost" data-act="copy">Linki kopyala</button></div><p class="hint">Agalara bu linki gönder; hesap gerekmez. Linki alan herkes ekleyip oy verebilir.</p>`:''}</section>`;
+  const all=Object.values(S.ilan).sort(byNew);
+  return `<div class="list">${all.length?all.map(hrow).join(''):onboard()}</div>`;
 }
 function vHome(){
-  const body=S.tab==='ev'?vEv():S.tab==='aga'?vAga():vMerkez();
-  return `${vWho()}${vBoard()}${vTabs()}${body}<p class="src">Pist, lift, yol ve köyler © OpenStreetMap katkıcıları; il sınırları Natural Earth; kabartma AWS Terrain Tiles. Pist uzunluğu yalnızca haritada çizili pistlerden hesaplandı, rakımlar uydu yükseklik verisinden (≈10 m).</p>`;
+  return `${vNote()}${vTabs()}${S.tab==='ev'?vEv():vMerkez()}<p class="src">Pist, lift, yol ve köyler © OpenStreetMap katkıcıları; il sınırları Natural Earth; kabartma AWS Terrain Tiles. Pist uzunluğu yalnızca haritada çizili pistlerden hesaplandı, rakımlar uydu yükseklik verisinden (≈10 m).</p>`;
 }
-function vWho(){
-  if(!live()||!S.ready||(S.me&&!S.who))return '';
-  const ps=people().filter(p=>p!==S.me);
-  return `<section class="sec who"><h3>${S.me?'İsmini değiştir':'Sen kimsin?'}</h3><p class="hint">Oyların ve eklediğin evler bu isimle görünür; sadece bu cihazda hatırlanır.</p>
-  ${ps.length?`<div class="names">${ps.map(p=>`<button class="chip" data-act="iam" data-n="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}
-  <form id="whof" class="whof" style="margin-top:${ps.length?0:12}px"><input id="who-n" maxlength="24" autocomplete="nickname" placeholder="${ps.length?'Listede yoksan ismini yaz':'İsmin, örn. Emre'}" aria-label="İsmin"><button class="cta" type="submit">Devam</button></form>
-  ${S.me?`<button class="lnk" data-act="whoclose">Vazgeç</button>`:''}</section>`;
-}
-const lsort=(a,b)=>{const s=tally('i',b.id).s-tally('i',a.id).s;if(s)return s;return (price(a).ppn??1e12)-(price(b).ppn??1e12)};
 function diffBar(r){
   const tot=Object.values(r.diffKm||{}).reduce((s,v)=>s+v,0);
   if(!tot)return `<p class="hint">Bu merkezin pistleri OpenStreetMap'te çizili değil; haritada yalnızca lift hatları var.</p>`;
@@ -530,48 +423,35 @@ function diffBar(r){
   `<ul class="dl">${segs.map(([k,v])=>`<li><i style="background:${DIFF[k][1]}"></i>${DIFF[k][0]} <b>${kmf(v)} km</b></li>`).join('')}</ul>`;
 }
 function links(r){
-  const g=S.trip.giris,c=S.trip.cikis,N=grp(),place=r.ad+', '+ilFirst(r.il);
-  const a=new URLSearchParams();if(g)a.set('checkin',g);if(c)a.set('checkout',c);if(N)a.set('adults',N);
+  const place=r.ad+', '+ilFirst(r.il);
+  const a=new URLSearchParams();
   a.set('ne_lat',(r.p[0]+.16).toFixed(4));a.set('ne_lng',(r.p[1]+.21).toFixed(4));a.set('sw_lat',(r.p[0]-.16).toFixed(4));a.set('sw_lng',(r.p[1]-.21).toFixed(4));a.set('search_by_map','true');
-  const b=new URLSearchParams({ss:r.ad+' '+ilFirst(r.il),no_rooms:'1'});if(g)b.set('checkin',g);if(c)b.set('checkout',c);if(N)b.set('group_adults',N);
+  const b=new URLSearchParams({ss:r.ad+' '+ilFirst(r.il),no_rooms:'1'});
   const L=[[`https://www.airbnb.com.tr/s/${encodeURIComponent(place)}/homes?${a}`,'Airbnb\'de ara'],[`https://www.booking.com/searchresults.tr.html?${b}`,'Booking\'de ara'],
     [`https://www.google.com/search?q=${encodeURIComponent(r.ad+' kayak merkezi kar durumu')}`,'Kar durumu'],[`https://www.google.com/maps/search/?api=1&query=${r.p[0]},${r.p[1]}`,'Google Haritalar']];
   return L.map(([u,t])=>`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${t}${IC.out}</a>`).join('');
 }
 function card(x){
-  const p=price(x),tur=TUR[x.tur]?x.tur:'diger',tip=TIP[x.fiyatTip]?x.fiyatTip:'toplam';
-  const sub=[p.tot!=null?`${tl(p.tot)} toplam`:'',p.ppt!=null?`${tl(p.ppt)} kişi başı toplam`:'',p.cap?`${p.cap} kişilik`:'',x.km!=null&&isFinite(+x.km)?`pistlere ${kmf(+x.km)} km`:''].filter(Boolean).join(' · ');
+  const tur=TUR[x.tur]?x.tur:'diger',cap=capOf(x);
+  const sub=[cap?`${cap} kişilik`:'',x.km!=null&&isFinite(+x.km)?`pistlere ${kmf(+x.km)} km`:''].filter(Boolean).join(' · ');
   const url=typeof x.url==='string'&&/^https:\/\//i.test(x.url)?x.url:'';
   return `<article class="card${S.hl===x.id?' hl':''}" id="c-${esc(x.id)}"><div class="ch"><span class="ty ${tur}">${TUR[tur]}</span><h4>${esc(x.baslik||'Ev')}</h4></div>`+
-  `<div class="pr">${p.ppn!=null?`<b>${tl(p.ppn)}</b><span>kişi başı / gece</span>`:`<b>${tl(+x.fiyat)}</b><span>${esc(TIP[tip].toLowerCase())}</span>`}</div>`+
-  (sub?`<div class="pd">${sub}</div>`:'')+(!p.fits?`<div class="warn">${p.cap} kişilik; biz ${p.N} kişiyiz, herkes sığmaz.</div>`:'')+
-  (x.not?`<p class="nt">${esc(x.not)}</p>`:'')+`<div class="cf">${voteBtns('i',x.id)}</div>`+
-  `<div class="cm"><span class="who">${x.by?av(x.by):''}${x.by?esc(nm(x.by))+' ekledi':''}</span>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">İlana git</a>`:''}<button class="lnk" data-act="center" data-id="${esc(x.id)}">Haritada</button><button class="lnk" data-act="edit" data-id="${esc(x.id)}">Düzenle</button></div></article>`;
-}
-function agaDist(r){
-  const L=Object.entries(S.agalar).filter(([u,a])=>a&&D.il[a.il]).map(([u,a])=>({u,il:a.il,km:hav(D.il[a.il],r.p)})).sort((a,b)=>a.km-b.km);
-  if(!L.length)return `<p class="hint">Agalar ana sayfadan illerini seçince burada kime kaç km olduğu çıkar.</p>`;
-  const avg=L.reduce((s,x)=>s+x.km,0)/L.length;
-  return `<div class="sh" style="margin:16px 0 0"><h4>Agalara uzaklık</h4><button class="lnk" data-act="showag">Haritada göster</button></div><ul class="kv">${L.map(x=>`<li>${av(x.u)}<span>${esc(nm(x.u))} · ${esc(x.il)}</span><em>${nf.format(x.km)} km</em></li>`).join('')}</ul><p class="hint">Ortalama ${nf.format(avg)} km, en uzak ${nf.format(L[L.length-1].km)} km. Kuş uçuşu; dağ yolu daha uzun.</p>`;
+  `<div class="pr"><b>${tl(+x.fiyat)}</b><span>${esc(TIPK[tipOf(x)])}</span></div>`+
+  (sub?`<div class="pd">${sub}</div>`:'')+(x.not?`<p class="nt">${esc(x.not)}</p>`:'')+
+  `<div class="cm">${url?`<a href="${esc(url)}" target="_blank" rel="noopener">İlana git</a>`:''}<button class="lnk" data-act="center" data-id="${esc(x.id)}">Haritada</button><button class="lnk" data-act="edit" data-id="${esc(x.id)}">Düzenle</button></div></article>`;
 }
 function vResort(){
-  const r=D.by[S.sel],all=listingsOf(r.id).sort(lsort),L=all.filter(hVis),hid=all.length-L.length;
+  const r=D.by[S.sel],all=listingsOf(r.id).sort(byNew);
   return `<section class="sec"><button class="back" data-act="home">← Listeye dön</button><h2>${esc(r.ad)}</h2><p class="sub">${esc(r.il)}${r.tier===1?'':' · küçük merkez'}</p>
   <div class="stats"><div><b>${r.pistKm?kmf(r.pistKm):'—'}</b><span>km pist</span></div><div><b>${r.lift}</b><span>lift</span></div><div><b>${r.taban?nf.format(r.taban):'—'}</b><span>taban, m</span></div><div><b>${r.zirve?nf.format(r.zirve):'—'}</b><span>zirve, m</span></div></div>
-  ${diffBar(r)}<div class="vote">${voteBtns('r',r.id)}</div></section>
+  ${diffBar(r)}</section>
   <section class="sec"><div class="sh"><h3>Evler${all.length?` · ${all.length}`:''}</h3><button class="cta" data-act="add" data-id="${r.id}">+ Ev ekle</button></div>
   <div class="links">${links(r)}</div>
-  ${L.map(card).join('')}${hid?`<p class="hint">${hid} ev filtre yüzünden gizli. <button class="lnk" data-act="fclear" data-v="h">Ev filtrelerini temizle</button></p>`:''}
+  ${all.map(card).join('')}
   ${all.length?'':`<div class="empty"><b>Bu bölgede henüz ev yok.</b> Yukarıdaki aramalarla bak; beğendiğin ilanın linkini ve fiyatını “Ev ekle” ile buraya koy.</div>`}
   ${r.otel?`<p class="hint">OpenStreetMap'te bu çevrede ${r.otel} otel/pansiyon işaretli; yakınlaşınca gri noktalar.</p>`:''}</section>
-  <section class="sec"><h3>Ulaşım</h3><ul class="kv">${r.hava.map(a=>`<li><b>${esc(a.iata)}</b><span>${esc(a.n)}</span><em>${nf.format(a.km)} km</em></li>`).join('')}${r.kasaba.map(k=>`<li><b>Şehir</b><span>${esc(k.n)}</span><em>${kmf(k.km)} km</em></li>`).join('')}${r.koy.map(k=>`<li><b>Köy</b><span>${esc(k.n)}</span><em>${kmf(k.km)} km</em></li>`).join('')}</ul>
-  ${agaDist(r)}</section>
+  <section class="sec"><h3>Ulaşım</h3><ul class="kv">${r.hava.map(a=>`<li><b>${esc(a.iata)}</b><span>${esc(a.n)}</span><em>${nf.format(a.km)} km</em></li>`).join('')}${r.kasaba.map(k=>`<li><b>Şehir</b><span>${esc(k.n)}</span><em>${kmf(k.km)} km</em></li>`).join('')}${r.koy.map(k=>`<li><b>Köy</b><span>${esc(k.n)}</span><em>${kmf(k.km)} km</em></li>`).join('')}</ul></section>
   <p class="src">Pist, lift, yol, köy ve oteller © OpenStreetMap katkıcıları. Haritada çizili olmayan pist sayılmadı; gerçek pist uzunluğu farklı olabilir. Rakım uydu yükseklik verisinden (≈10 m), mesafeler kuş uçuşu.</p>`;
-}
-function resortOpts(){
-  const f=S.form,p=f.lat!=null?[f.lat,f.lon]:null;
-  const arr=D.resorts.slice().sort((a,b)=>p?hav(a.p,p)-hav(b.p,p):a.ad.localeCompare(b.ad,'tr'));
-  return `<option value="">Konuma göre otomatik</option>`+arr.map(r=>`<option value="${r.id}"${f.r===r.id?' selected':''}>${esc(r.ad)}${p?` · ${nf.format(hav(r.p,p))} km`:''}</option>`).join('');
 }
 function locText(){const f=S.form;if(f.lat==null)return 'Henüz seçilmedi';const r=D.by[f.r]||nearest([f.lat,f.lon]);return `${r.ad} pistlerine ${kmf(slopeKm(r.id,[f.lat,f.lon]))} km`}
 function vForm(){
@@ -580,29 +460,17 @@ function vForm(){
   <form id="fm" novalidate>
   <label class="fl">İlan linki<input id="f-url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.airbnb.com.tr/rooms/…" value="${esc(f.url)}"></label>
   <label class="fl">Başlık<input id="f-bas" maxlength="80" placeholder="Örn. Şömineli dağ evi" value="${esc(f.baslik)}"></label>
-  <fieldset class="seg"><legend>Tür</legend>${Object.keys(TUR).map(v=>`<label><input type="radio" name="tur" value="${v}"${f.tur===v?' checked':''}><span>${TUR[v]}</span></label>`).join('')}</fieldset>
   <div class="two"><label class="fl">Fiyat (₺)<input id="f-fiy" inputmode="decimal" placeholder="24.000" value="${f.fiyat?esc(nf.format(f.fiyat)):''}"></label>
   <label class="fl">Bu fiyat ne?<select id="f-tip">${Object.entries(TIP).map(([v,l])=>`<option value="${v}"${f.tip===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <p class="hint" style="margin:-4px 0 0">Airbnb'de tarihleri seçince çıkan toplam fiyatı yaz; ücretler dahil olduğu için karşılaştırmada en doğrusu.</p>
   <label class="fl">Kaç kişilik?<input id="f-kap" type="number" min="1" max="40" inputmode="numeric" value="${esc(f.kap||'')}"></label>
   <div class="fl"><span style="font-size:14px;font-weight:600;color:var(--mut)">Konum</span><div class="loc"><button type="button" class="ghost" data-act="pick">${f.lat!=null?'Konumu değiştir':'Haritadan seç'}</button><span id="locinfo">${esc(locText())}</span></div></div>
-  <label class="fl">Merkez<select id="f-r">${resortOpts()}</select></label>
   <label class="fl">Not<textarea id="f-not" rows="3" maxlength="500" placeholder="Şömine var, otopark yok, son 2 km zincir şart…">${esc(f.not)}</textarea></label>
   <p class="err" id="f-err" role="alert"></p>
   <div class="act"><button class="cta" type="submit">Kaydet</button><button type="button" class="ghost" data-act="cancel">Vazgeç</button>${f.id?`<button type="button" class="danger" data-act="del">Sil</button>`:''}</div>
   <div class="delc" id="delc" hidden><p>Bu ev herkesin listesinden silinir. Emin misin?</p><button type="button" class="danger" style="margin:0" data-act="delyes">Evet, sil</button><button type="button" class="ghost" data-act="delno">Vazgeç</button></div>
   </form></section>`;
 }
-function tripHtml(){
-  const dis=live()&&S.ready?'':' disabled',n=nights();
-  return `<div class="trip"><label>Giriş<input type="date" id="t-in" min="2026-11-01" max="2027-05-31" value="${esc(S.trip.giris||'')}"${dis}></label><label>Çıkış<input type="date" id="t-out" min="2026-11-01" max="2027-05-31" value="${esc(S.trip.cikis||'')}"${dis}></label><label>Kişi<input type="number" id="t-n" min="1" max="40" inputmode="numeric" placeholder="?" value="${esc(grp()||'')}"${dis}></label></div>
-  ${!S.trip.giris&&!S.trip.cikis&&!dis?`<button class="ghost preset" data-act="preset">Yılbaşı önerisi: 31 Ara Perşembe → 3 Oca Pazar, 3 gece (1 Ocak Cuma tatil)</button>`:''}
-  <p class="hint">${n?`${n} gece${grp()?`, ${grp()} kişi`:''}. Herkes aynı planı görür; fiyatlar kişi başı geceye çevrilir.`:'Tarih ve kişi sayısını girince her ev kişi başı gecelik fiyata çevrilir.'}</p>
-  ${dis?`<p class="hint">Ortak listeye bağlanınca değiştirilebilir.</p>`:''}<div class="act"><button class="ghost" data-act="tripclose">Tamam</button></div>`;
-}
-function openTrip(){const b=$('#tripbox');b.innerHTML=tripHtml();b.hidden=false;const f=b.querySelector('input:not([disabled])')||b.querySelector('button');if(f)f.focus()}
-function closeTrip(){$('#tripbox').hidden=true}
-function refreshTrip(force){const b=$('#tripbox');if(b.hidden)return;const ae=document.activeElement,inside=b.contains(ae);if(inside&&!force)return;const fid=inside?ae.id:'';b.innerHTML=tripHtml();if(fid){const el=document.getElementById(fid);if(el)el.focus()}}
 function render(){
   renderBar();
   if(!D.resorts.length)return;
@@ -617,14 +485,13 @@ function render(){
 /* ---------- harita ---------- */
 const rk=r=>r._rk;
 function resortIcon(r){
-  const t=tally('r',r.id),n=listingsOf(r.id).length;
-  const cls=`rs rk${rk(r)}${S.sel===r.id?' sel':''}${t.up.length?' hot':''}${n||t.up.length||t.dn.length?' act':''}${LEFT.has(r.id)?' left':''}`;
+  const n=listingsOf(r.id).length;
+  const cls=`rs rk${rk(r)}${S.sel===r.id?' sel':''}${n?' act':''}${LEFT.has(r.id)?' left':''}`;
   return L.divIcon({className:'rsw'+(rVis(r)?'':' off'),iconSize:[0,0],html:`<div class="${cls}"><span class="dot"></span><b>${esc(r.ad)}</b>${n?`<i>${n} ev</i>`:''}</div>`});
 }
 function tagIcon(x){
-  const p=price(x),t=tally('i',x.id),tur=TUR[x.tur]?x.tur:'diger';
-  const lab=p.ppn!=null?tl(p.ppn):(x.fiyatTip==='gecelik'?tl(+x.fiyat)+'/gece':tl(+x.fiyat));
-  return L.divIcon({className:'tagw',iconSize:[0,0],html:`<div class="tag ${tur}${S.hl===x.id?' hl':''}">${esc(lab)}${t.s>0?`<i>+${t.s}</i>`:''}</div>`});
+  const tur=TUR[x.tur]?x.tur:'diger',t=tipOf(x),lab=tl(+x.fiyat)+(t==='gecelik'?'/gece':t==='kisi'?'/kişi':'');
+  return L.divIcon({className:'tagw',iconSize:[0,0],html:`<div class="tag ${tur}${S.hl===x.id?' hl':''}">${esc(lab)}</div>`});
 }
 let MK={},NAT=null;
 function syncMap(){
@@ -632,19 +499,10 @@ function syncMap(){
   for(const r of D.resorts)if(r._m)r._m.setIcon(resortIcon(r));
   LG.clearLayers();MK={};
   for(const x of Object.values(S.ilan)){
-    const lat=+x.lat,lon=+x.lon;if(!isFinite(lat)||!isFinite(lon)||!hVis(x))continue;
-    MK[x.id]=L.marker([lat,lon],{pane:'listings',icon:tagIcon(x),title:String(x.baslik||'Ev').slice(0,80),riseOnHover:true,zIndexOffset:S.hl===x.id?1000:0}).on('click',()=>openListing(x.id)).addTo(LG);
+    const lat=+x.lat,lon=+x.lon;if(!isFinite(lat)||!isFinite(lon))continue;
+    MK[x.id]=L.marker([lat,lon],{pane:'listings',icon:tagIcon(x),title:String(x.baslik||'Ev').slice(0,80),riseOnHover:true,zIndexOffset:S.hl===x.id?1000:0}).on('click',e=>{if(pickHere(e))return;openListing(x.id)}).addTo(LG);
   }
-  AG.clearLayers();mapw.classList.toggle('has-sel',!!S.sel);
-  if(S.lay.ag){
-    const by={};for(const [u,a] of Object.entries(S.agalar))if(a&&D.il[a.il])(by[a.il]=by[a.il]||[]).push(u);
-    const r=S.sel&&D.by[S.sel];
-    for(const [il,us] of Object.entries(by)){
-      const p=D.il[il];
-      if(r)L.polyline([p,r.p],{pane:'agalar',className:'agl',interactive:false}).addTo(AG);
-      L.marker(p,{pane:'agalar',interactive:false,keyboard:false,icon:L.divIcon({className:'agw',iconSize:[0,0],html:`<div class="agrow avs">${us.map(av).join('')}</div>`})}).addTo(AG);
-    }
-  }
+  mapw.classList.toggle('has-sel',!!S.sel);
   declutterSoon();
 }
 /* etiket ayıklama: çakışan merkez adlarından önemsiz olanı gizle, çakışan fiyat etiketini noktaya çevir */
@@ -655,7 +513,7 @@ function declutter(){
   const box=el=>el.getBoundingClientRect(),ov=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
   const placed=[],rs=D.resorts.filter(r=>r._m&&r._m.getElement()&&!r._m.getElement().classList.contains('off'));
   for(const r of rs){const d=r._m.getElement().querySelector('.dot');if(d)placed.push(box(d))}
-  const pri=r=>(S.sel===r.id?1e7:0)+tally('r',r.id).up.length*1e5+listingsOf(r.id).length*1e4+(r.tier===1?1e3:0)+r.pistKm;
+  const pri=r=>(S.sel===r.id?1e7:0)+listingsOf(r.id).length*1e4+(r.tier===1?1e3:0)+r.pistKm;
   for(const r of rs.sort((a,b)=>pri(b)-pri(a))){
     const w=r._m.getElement().querySelector('.rs');if(!w)continue;
     w.classList.remove('nolab');
@@ -664,7 +522,7 @@ function declutter(){
     if(S.sel!==r.id&&rc.some(a=>placed.some(q=>ov(a,q))))w.classList.add('nolab');else placed.push(...rc);
   }
   const z=mapw.dataset.z,full=z==='11'||z==='13';
-  const tp=id=>(S.hl===id?1e12:0)+tally('i',id).s*1e8-(price(S.ilan[id]).ppn||0);
+  const tp=id=>(S.hl===id?1e15:0)+(+S.ilan[id].at||0);
   for(const id of Object.keys(MK).sort((a,b)=>tp(b)-tp(a))){
     const el=MK[id].getElement(),t=el&&el.querySelector('.tag');if(!t)continue;
     t.classList.remove('dot');
@@ -684,17 +542,13 @@ function layerSync(){
     const near=z>=8.5&&vb.intersects(r._rb);
     tog(r._img,near);tog(r._g,near);
     if(!r._lab)continue;
-    tog(r._lab.town,near&&z>=9&&S.lay.yer);
-    tog(r._lab.peak,near&&z>=11&&S.lay.yer);
-    tog(r._lab.vill,near&&z>=12.5&&S.lay.yer);
-    tog(r._lab.hotel,near&&z>=12.5&&S.lay.otel);
+    tog(r._lab.town,near&&z>=9);
+    tog(r._lab.peak,near&&z>=11);
+    tog(r._lab.vill,near&&z>=12.5);
+    tog(r._lab.hotel,near&&z>=12.5);
   }
 }
-function applyLayers(){
-  mapw.classList.toggle('no-ag',!S.lay.ag);mapw.classList.toggle('no-otel',!S.lay.otel);mapw.classList.toggle('no-yer',!S.lay.yer);
-  for(const k of Object.keys(S.lay)){const c=document.querySelector(`[data-lay="${k}"]`);if(c)c.checked=!!S.lay[k]}
-  layerSync();syncMap();
-}
+function applyLayers(){layerSync();syncMap()}
 function themeSync(){
   if(!map)return;
   if(NAT)NAT.setUrl(imgUrl('img/tr'));
@@ -732,15 +586,15 @@ function initMap(base){
   map=L.map('map',{minZoom:4,maxZoom:17,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:60,wheelDebounceTime:20,maxBounds:[[33.8,23],[44.2,47.6]],maxBoundsViscosity:.9});
   map.attributionControl.setPrefix(false);
   map.attributionControl.addAttribution('<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıcıları</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>');
-  const Z={relief:200,relief2:205,tiles:250,water:300,borders:310,roads:350,pistes:400,lifts:410,pois:420,labels:450,agalar:600,resorts:620,listings:640,pick:660};
+  const Z={relief:200,relief2:205,tiles:250,water:300,borders:310,roads:350,pistes:400,lifts:410,pois:420,labels:450,resorts:620,listings:640,pick:660};
   for(const [n,z] of Object.entries(Z)){const p=map.createPane(n);p.style.zIndex=z;if(['relief','relief2','tiles','water','borders','roads','labels'].includes(n))p.style.pointerEvents='none'}
   NAT=L.imageOverlay(imgUrl('img/tr'),base.relief,{pane:'relief',className:'relief',interactive:false}).addTo(map);
   if(base.lakes.length)L.polygon(base.lakes.map(x=>[x]),{pane:'water',className:'wt',interactive:false}).addTo(map);
   L.polyline(base.borders,{pane:'borders',className:'pb',interactive:false,smoothFactor:1.5}).addTo(map);
   L.polygon(base.tr.map(x=>[x]),{pane:'borders',className:'trl',interactive:false,fill:false,smoothFactor:1.5}).addTo(map);
   map.fitBounds([[35.9,26.1],[42.1,44.8]],{padding:[6,6]});
-  for(const r of D.resorts)r._m=L.marker(r.p,{pane:'resorts',icon:resortIcon(r),title:r.ad,riseOnHover:true}).on('click',()=>openResort(r.id)).addTo(map);
-  LG=L.layerGroup().addTo(map);AG=L.layerGroup().addTo(map);
+  for(const r of D.resorts)r._m=L.marker(r.p,{pane:'resorts',icon:resortIcon(r),title:r.ad,riseOnHover:true}).on('click',e=>{if(pickHere(e))return;openResort(r.id)}).addTo(map);
+  LG=L.layerGroup().addTo(map);
   const zb=()=>{const z=map.getZoom();mapw.dataset.z=z<5?4:z<6?5:z<7.5?6:z<9?7:z<11?9:z<12.5?11:13};
   map.on('zoomend',zb);zb();
   map.on('moveend',()=>{
@@ -774,17 +628,17 @@ window.addEventListener('hashchange',()=>{const h=decodeURIComponent(location.ha
 function openForm(o={}){
   if(!canAct())return;
   const x=o.id?S.ilan[o.id]:null;
-  S.form=x?{id:x.id,url:x.url||'',baslik:x.baslik||'',tur:TUR[x.tur]?x.tur:'diger',fiyat:+x.fiyat||'',tip:TIP[x.fiyatTip]?x.fiyatTip:'toplam',kap:+x.kap||'',lat:isFinite(+x.lat)?+x.lat:null,lon:isFinite(+x.lon)?+x.lon:null,r:D.by[x.r]?x.r:null,not:x.not||''}
-    :{id:null,url:'',baslik:'',tur:'airbnb',fiyat:'',tip:'toplam',kap:grp()||'',lat:null,lon:null,r:o.r||S.sel||null,not:''};
+  S.form=x?{id:x.id,url:x.url||'',baslik:x.baslik||'',tur:TUR[x.tur]?x.tur:'diger',fiyat:+x.fiyat||'',tip:tipOf(x),kap:+x.kap||'',lat:isFinite(+x.lat)?+x.lat:null,lon:isFinite(+x.lon)?+x.lon:null,r:D.by[x.r]?x.r:null,not:x.not||''}
+    :{id:null,url:'',baslik:'',tur:'diger',fiyat:'',tip:'toplam',kap:'',lat:null,lon:null,r:o.r||S.sel||null,not:''};
   S.view='form';S.hl=null;$('#pv').innerHTML=vForm();$('#panel').scrollTop=0;renderBar();
   if(S.form.lat!=null)placePick();
   if(S.form.r)ensureDetail(S.form.r);
 }
 function readForm(){
   const f=S.form,v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
-  f.url=v('f-url');f.baslik=v('f-bas');const t=document.querySelector('input[name=tur]:checked');f.tur=t?t.value:'airbnb';
+  f.url=v('f-url');f.baslik=v('f-bas');f.tur=turOf(f.url)||(f.id?f.tur:'diger');
   const fy=v('f-fiy').replace(/[^\d.,]/g,'').replace(/\./g,'').replace(',','.');f.fiyat=fy?Number(fy):'';
-  f.tip=v('f-tip')||'toplam';const k=parseInt(v('f-kap'),10);f.kap=k>0?k:'';const rr=v('f-r');f.r=D.by[rr]?rr:null;f.not=v('f-not');
+  f.tip=v('f-tip')||'toplam';const k=parseInt(v('f-kap'),10);f.kap=k>0?k:'';f.not=v('f-not');
   return f;
 }
 async function saveForm(){
@@ -802,6 +656,7 @@ async function saveForm(){
   }catch(e){b.disabled=false;b.textContent='Kaydet';fail(e)}
 }
 function startPick(){S.picking=true;mapw.classList.add('picking');$('#pickhint').hidden=false;const r=S.form&&D.by[S.form.r];if(r&&map.getZoom()<10)map.flyToBounds(boundsOf(r).pad(.8),{maxZoom:12.5,duration:.6})}
+const pickHere=e=>{if(!S.picking||!S.form)return false;setLoc(e.latlng.lat,e.latlng.lng);stopPick();return true};
 function stopPick(){S.picking=false;if(mapw)mapw.classList.remove('picking');$('#pickhint').hidden=true}
 function setLoc(lat,lon){if(!S.form)return;S.form.lat=+lat.toFixed(5);S.form.lon=+lon.toFixed(5);S.form.r=nearest([lat,lon]).id;ensureDetail(S.form.r);placePick();updLoc()}
 function placePick(){
@@ -811,31 +666,40 @@ function placePick(){
   pickM.on('dragend',()=>{const p=pickM.getLatLng();setLoc(p.lat,p.lng)});
 }
 function removePick(){if(pickM){map.removeLayer(pickM);pickM=null}}
-function updLoc(){const e=$('#locinfo');if(!e||!S.form)return;e.textContent=locText();const s=$('#f-r');if(s)s.innerHTML=resortOpts();const b=$('[data-act=pick]');if(b)b.textContent=S.form.lat!=null?'Konumu değiştir':'Haritadan seç'}
+function updLoc(){const e=$('#locinfo');if(!e||!S.form)return;e.textContent=locText();const b=$('[data-act=pick]');if(b)b.textContent=S.form.lat!=null?'Konumu değiştir':'Haritadan seç'}
 
 /* ---------- ortak veri: Google E-Tablo sunucusu (apps-script/Code.gs) ---------- */
-let gen=0,pulling=false;
+/* her isteğin zaman aşımı var: Mac uykudan uyanınca ya da ağ değişince takılan bir istek yenilemeyi sonsuza dek kilitlemesin */
+let gen=0,pulling=false,retryT=0,pullC=null,pullAt=0,kick=false;
+const why=e=>!e?'bilinmeyen hata':e.name==='AbortError'?'zaman aşımı':e.http?'HTTP '+e.http:e.srv?'sunucu: '+e.srv:e.name==='SyntaxError'?'geçersiz yanıt':'ağ hatası';
+async function api(url,opt,ms,c=new AbortController()){
+  const t=setTimeout(()=>c.abort(),ms);
+  try{
+    const r=await fetch(url,{...opt,signal:c.signal});
+    if(!r.ok){const e=new Error('http '+r.status);e.http=r.status;throw e}
+    return await r.json();
+  }finally{clearTimeout(t)}
+}
 function applyState(s){
   const o={};for(const x of (s&&s.ilanlar)||[])if(x&&x.id)o[x.id]=x;
-  S.ilan=o;S.votes=(s&&s.oylar)||{};S.agalar=(s&&s.agalar)||{};S.trip=(s&&s.trip)||{};
-  S.conn='on';S.ready=true;changed();
+  S.ilan=o;S.conn='on';S.cerr='';S.ready=true;changed();
 }
+/* pencereye dönünce ya da ağ gelince: 3 sn'den uzun süren (uykudan kalma) isteği beklemeden bırak, hemen yeniden dene */
+function nudge(){if(pulling&&pullC&&Date.now()-pullAt>3000){kick=true;pullC.abort()}else pull()}
 async function pull(){
   if(!API.url||!API.k||pulling||S.busy)return;
-  pulling=true;const g=gen;
+  pulling=true;kick=false;const g=gen;clearTimeout(retryT);pullC=new AbortController();pullAt=Date.now();
   try{
-    const r=await fetch(API.url+'?op=all&k='+encodeURIComponent(API.k),{cache:'no-store'});
-    const j=await r.json();
-    if(!j.ok){S.conn=j.err==='kod'?'kod':'err';render();return}
+    const j=await api(API.url+'?op=all&k='+encodeURIComponent(API.k),{cache:'no-store'},20000,pullC);
+    if(!j.ok){if(j.err==='kod'){S.conn='kod';render();return}const e=new Error(j.err||'hata');e.srv=j.err||'hata';throw e}
     if(g===gen&&!S.busy)applyState(j.state);
-  }catch(e){if(S.conn!=='kod'){S.conn='err';renderBar()}}
+  }catch(e){if(kick){kick=false;retryT=setTimeout(pull,0)}else if(S.conn!=='kod'){S.conn='err';S.cerr=why(e);renderBar();retryT=setTimeout(pull,4000)}}
   finally{pulling=false}
 }
 async function post(op,data){
   gen++;S.busy++;renderBar();
   try{
-    const r=await fetch(API.url,{method:'POST',body:JSON.stringify({op,k:API.k,kisi:S.me,data})});
-    const j=await r.json();
+    const j=await api(API.url,{method:'POST',body:JSON.stringify({op,k:API.k,kisi:WHO,data})},40000);
     if(!j.ok){const e=new Error(j.err||'hata');e.code=j.err;throw e}
     gen++;S.busy--;applyState(j.state);return j;
   }catch(e){S.busy=Math.max(0,S.busy-1);renderBar();throw e}
@@ -843,8 +707,7 @@ async function post(op,data){
 function canAct(){
   if(!API.url){toast('Veri sunucusu henüz bağlanmadı.');return false}
   if(!API.k||S.conn==='kod'){toast('Erişim kodu eksik: agalara gönderilen linkle aç.');return false}
-  if(!S.ready){toast('Liste yükleniyor, birazdan tekrar dene.');return false}
-  if(!S.me){S.who=true;if(S.view!=='home')goHome();else{render();$('#panel').scrollTop=0}toast('Önce ismini seç.');return false}
+  if(!S.ready){toast('Liste henüz yüklenmedi, birazdan tekrar dene.');pull();return false}
   return true;
 }
 function fail(e){
@@ -853,46 +716,18 @@ function fail(e){
   else if(c==='eksik')toast('Başlık, fiyat ve konum gerekli.');
   else if(c==='yok')toast('Bu ev silinmiş görünüyor.');
   else if(c==='mesgul')toast('Sunucu meşgul; birkaç saniye sonra tekrar dene.');
-  else toast('Kaydedilemedi; bağlantını kontrol edip tekrar dene.');
+  else if(e&&e.name==='AbortError')toast('Sunucu geç cevap verdi; birkaç saniye sonra listeye bak, kaydolmuş olabilir.');
+  else toast('Kaydedilemedi ('+why(e)+'); tekrar dene.');
   pull();
 }
-function vote(k,id,v){
-  if(!canAct())return;
-  const mine=JSON.parse(JSON.stringify(S.votes[S.me]||{r:{},i:{}}));
-  mine[k]=mine[k]||{};
-  const nv=mine[k][id]===v?0:v;
-  if(nv)mine[k][id]=nv;else delete mine[k][id];
-  S.votes={...S.votes,[S.me]:mine};changed();
-  post('oy',{t:k,id,v:nv}).catch(fail);
-}
-function saveTrip(patch){
-  if(!canAct()){render();return}
-  const next={...S.trip,...patch};
-  const a=pd(next.giris),b=pd(next.cikis);
-  if(a&&b&&b<=a){toast('Çıkış tarihi girişten sonra olmalı.');render();return}
-  S.trip=next;changed();
-  post('trip',patch).catch(fail);
-}
-function saveIl(il){
-  if(!canAct()){render();return}
-  S.agalar={...S.agalar,[S.me]:{il:il||''}};changed();
-  post('il',{il:il||''}).catch(fail);
-}
-function setMe(n){
-  n=String(n||'').replace(/\s+/g,' ').trim().slice(0,24);
-  if(!n){toast('İsmini yaz.');return}
-  S.me=n;S.who=false;LS.set('ast-me',n);
-  if(!S.agalar[n])S.agalar={...S.agalar,[n]:{il:''}};
-  changed();toast(`Hoş geldin ${n}.`);
-  post('katil',{}).catch(()=>{});
-}
-function changed(){render();syncMap();refreshTrip()}
+function changed(){render();syncMap()}
 function start(){
   renderBar();
   if(!API.url||!API.k){render();return}
   pull();
   setInterval(()=>{if(document.visibilityState==='visible')pull()},15000);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')nudge()});
+  window.addEventListener('online',nudge);window.addEventListener('focus',nudge);
 }
 function toggleStreet(){
   S.street=!S.street;
@@ -904,25 +739,14 @@ function toggleStreet(){
 
 /* ---------- olaylar ---------- */
 document.addEventListener('click',e=>{
-  const tb=$('#tripbox');if(!tb.hidden&&!e.target.closest('#tripbox')&&!e.target.closest('[data-act=trip]'))closeTrip();
-  const lp=$('#laypop');if(!lp.hidden&&!e.target.closest('.mapctl')){lp.hidden=true;$('#laybtn').setAttribute('aria-expanded','false')}
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,id=b.dataset.id;
   if(a==='open')openResort(id);
   else if(a==='home')goHome();
   else if(a==='ilan'){const x=S.ilan[id];if(x){openListing(id);if(map)map.flyTo([+x.lat,+x.lon],Math.max(map.getZoom(),12.5),{duration:.6})}}
   else if(a==='center'){const x=S.ilan[id];if(x&&map){S.hl=id;syncMap();render();map.flyTo([+x.lat,+x.lon],Math.max(map.getZoom(),13),{duration:.6})}}
-  else if(a==='vote')vote(b.dataset.k,id,+b.dataset.v);
-  else if(a==='sort'){S.sort=b.dataset.v;LS.set('ast-sort',S.sort);render()}
-  else if(a==='hsort'){S.hsort=b.dataset.v;LS.set('ast-hsort',S.hsort);render()}
   else if(a==='tab'){S.tab=b.dataset.v;LS.set('ast-tab',S.tab);render();const tbs=$('.tabs');if(tbs&&$('#panel').scrollTop>tbs.offsetTop)$('#panel').scrollTop=tbs.offsetTop}
-  else if(a==='f'){const k=b.dataset.k;S.f[k]=!S.f[k];saveF();render();syncMap()}
-  else if(a==='ftur'){const k=b.dataset.k;S.f.tur[k]=!S.f.tur[k];if(!Object.values(S.f.tur).some(Boolean))S.f.tur[k]=true;saveF();render();syncMap()}
-  else if(a==='fclear'){if(b.dataset.v==='r'){S.f.buyuk=true;S.f.kar=S.f.hava=S.f.evli=false}else{S.f.butce=0;S.f.tur={...FDEF.tur};S.f.sigar=S.f.yakin=S.f.elen=false}saveF();render();syncMap()}
-  else if(a==='preset'){saveTrip({giris:'2026-12-31',cikis:'2027-01-03'});refreshTrip(true)}
-  else if(a==='trip'){if($('#tripbox').hidden)openTrip();else closeTrip()}
-  else if(a==='tripclose')closeTrip();
-  else if(a==='lay'){const lp2=$('#laypop');lp2.hidden=!lp2.hidden;$('#laybtn').setAttribute('aria-expanded',String(!lp2.hidden))}
+  else if(a==='all'){S.all=!S.all;LS.set('ast-all',S.all?'1':null);render();syncMap()}
   else if(a==='add')openForm({r:id||S.sel});
   else if(a==='edit')openForm({id});
   else if(a==='cancel'){const r=S.form&&(S.form.r||S.sel);stopPick();removePick();S.form=null;if(r&&D.by[r])openResort(r,{fly:false});else goHome()}
@@ -931,31 +755,10 @@ document.addEventListener('click',e=>{
   else if(a==='del')$('#delc').hidden=false;
   else if(a==='delno')$('#delc').hidden=true;
   else if(a==='delyes'){const fid=S.form&&S.form.id,r=S.form&&S.form.r;if(!fid||!canAct())return;b.disabled=true;post('ilanSil',{id:fid}).then(()=>{stopPick();removePick();S.form=null;S.hl=null;toast('Silindi. Yedekte duruyor.');if(r&&D.by[r])openResort(r,{fly:false});else goHome()}).catch(e=>{b.disabled=false;fail(e)})}
-  else if(a==='showag'){const ps=Object.values(S.agalar).map(x=>x&&D.il[x.il]).filter(Boolean),r=D.by[S.sel];if(ps.length&&r&&map)map.flyToBounds(L.latLngBounds([...ps,r.p]).pad(.2),{maxZoom:7,duration:.8})}
-  else if(a==='iam')setMe(b.dataset.n);
-  else if(a==='who'){S.who=true;if(S.view!=='home')goHome();else{render();$('#panel').scrollTop=0}}
-  else if(a==='whoclose'){S.who=false;render()}
   else if(a==='street')toggleStreet();
-  else if(a==='copy'){const t=shareLink();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Link kopyalandı.'),()=>toast('Kopyalanamadı; linki elle seç.'));else toast('Kopyalanamadı; linki elle seç.')}
 });
-document.addEventListener('change',e=>{
-  const t=e.target;
-  if(t.id==='t-in'){saveTrip({giris:t.value||null});refreshTrip(true)}
-  else if(t.id==='t-out'){saveTrip({cikis:t.value||null});refreshTrip(true)}
-  else if(t.id==='t-n'){const n=parseInt(t.value,10);saveTrip({kisi:n>0&&n<100?n:null});refreshTrip(true)}
-  else if(t.id==='f-bud'){saveF();render();syncMap()}
-  else if(t.dataset&&t.dataset.lay){S.lay[t.dataset.lay]=t.checked;LS.set('ast-lay',JSON.stringify(S.lay));applyLayers()}
-  else if(t.id==='my-il')saveIl(t.value);
-  else if(t.id==='f-r'&&S.form){S.form.r=D.by[t.value]?t.value:null;const e2=$('#locinfo');if(e2)e2.textContent=locText()}
-});
-document.addEventListener('input',e=>{
-  if(e.target.id==='f-bud'){const t=e.target;S.f.butce=BUD[+t.value]||0;const l=$('#bud-l');if(l)l.textContent=S.f.butce?'en fazla '+tl(S.f.butce):'sınırsız';t.style.setProperty('--p',(t.value/(BUD.length-1)*100).toFixed(0)+'%');syncMap();return}
-  if(e.target.id!=='f-url')return;const u=e.target.value;
-  const pick=/airbnb\./i.test(u)?'airbnb':/booking\.com|hotels\.com|trivago|etstur|tatilbudur|jolly/i.test(u)?'otel':null;
-  if(pick){const r=document.querySelector(`input[name=tur][value=${pick}]`);if(r)r.checked=true}
-});
-document.addEventListener('submit',e=>{if(e.target.id==='fm'){e.preventDefault();saveForm()}else if(e.target.id==='whof'){e.preventDefault();setMe($('#who-n').value)}});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.picking)stopPick();closeTrip();const lp=$('#laypop');if(!lp.hidden){lp.hidden=true;$('#laybtn').setAttribute('aria-expanded','false')}});
+document.addEventListener('submit',e=>{if(e.target.id==='fm'){e.preventDefault();saveForm()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.picking)stopPick()});
 /* listede gezinen evin fiyat etiketini haritada işaretle */
 let hovId=null;
 document.addEventListener('mouseover',e=>{const h=e.target.closest&&e.target.closest('[data-h]'),id=h?h.dataset.h:null;if(id===hovId)return;
@@ -963,16 +766,15 @@ document.addEventListener('mouseover',e=>{const h=e.target.closest&&e.target.clo
   hovId=id;if(id&&MK[id]&&MK[id].getElement())MK[id].getElement().classList.add('hov')});
 
 /* ---------- açılış ---------- */
-if(!window.L){$('#pv').innerHTML='<section class="sec"><h2>Nereye gidiyoruz?</h2><p class="lead">Harita kütüphanesi yüklenemedi. Sayfayı yenilemeyi dene.</p></section>'}
+if(!window.L){$('#pv').innerHTML='<section class="sec"><p class="lead">Harita kütüphanesi yüklenemedi. Sayfayı yenilemeyi dene.</p></section>'}
 else Promise.all([fetch('data/resorts.json').then(r=>r.json()),fetch('data/base.json').then(r=>r.json())]).then(([rs,base])=>{
   D.resorts=rs.resorts;for(const r of D.resorts)D.by[r.id]=r;
-  D.iller=rs.iller.slice().sort((a,b)=>a.n.localeCompare(b.n,'tr'));for(const i of D.iller)D.il[i.n]=[i.lat,i.lon];
   const t1=D.resorts.filter(r=>r.tier===1).sort((a,b)=>b.pistKm-a.pistKm);
   for(const r of D.resorts)r._rk=r.tier===1?(t1.indexOf(r)<5?1:2):3;
   initMap(base);render();
   const h=decodeURIComponent(location.hash.slice(1));if(D.by[h])openResort(h,{hash:false});
   start();
-}).catch(()=>{$('#pv').innerHTML='<section class="sec"><h2>Nereye gidiyoruz?</h2><p class="lead">Harita verisi yüklenemedi. Sayfayı yenilemeyi dene.</p></section>'});
+}).catch(()=>{$('#pv').innerHTML='<section class="sec"><p class="lead">Harita verisi yüklenemedi. Sayfayı yenilemeyi dene.</p></section>'});
 }
 </script>
 </body>

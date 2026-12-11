@@ -1,19 +1,23 @@
 # Agalar Ski Trip
 
-Yılbaşı kayak tatili için ortak harita. Türkiye'deki 26 kayak merkezi karlı kabartma haritada; herkes beğendiği evi
-(Airbnb / otel) linki, fiyatı ve konumuyla iğneliyor, merkezlere ve evlere **Varım / Olmaz** oyu veriyor, kişi başı
-gecelik fiyat kendiliğinden hesaplanıyor. Hesap gerekmez: linki alan girer, ismini seçer.
+Yılbaşı kayak tatili için ortak harita. Bilerek sade: iki sekme ve bir düğme.
+
+- **Merkezler:** Türkiye'deki kayak merkezleri karlı kabartma haritada (büyükler varsayılan, küçükler bir tıkla).
+- **Evler:** eklenen bütün evler, en yenisi üstte.
+- **+ Ev ekle:** ilanın linki, fiyatı, kaç kişilik olduğu ve haritada konumu. Herkes anında görür.
+
+Hesap ya da isim gerekmez: linki alan girer, ekler.
 
 - **Site:** https://oguzzkk.github.io/agalar-ski-trip/
 - **Agalara gönderilecek link:** veri sunucusu kurulunca E-Tablo'nun **Bilgi** sayfasında çıkar (`...?k=ERİŞİM_KODU`).
-  Kod linkte durur, repoda yoktur; kodsuz açan haritayı görür ama evleri ve oyları göremez.
+  Kod linkte durur, repoda yoktur; kodsuz açan haritayı görür ama evleri göremez.
 
 ## Nasıl çalışıyor
 
 | Parça | Nerede | Ne yapar |
 |---|---|---|
 | Site | `docs/` → GitHub Pages | Harita, form, hesaplamalar. Sadece dosya sunar, veri saklayamaz. |
-| Veri sunucusu | `apps-script/Code.gs` → Google Apps Script (Gmail hesabındaki bir E-Tablo'ya bağlı) | Evleri, oyları, illeri, tarihleri E-Tablo'da tutar; siteye JSON verir. |
+| Veri sunucusu | `apps-script/Code.gs` → Google Apps Script (Gmail hesabındaki bir E-Tablo'ya bağlı) | Evleri E-Tablo'da tutar; siteye JSON verir. |
 | Harita verisi | `docs/data`, `docs/img` | OSM'den pist/lift/yol/köy, uydu verisinden kabartma (`scripts/` üretir). |
 
 GitHub Pages yalnızca dosya sunduğu için girilen bilgileri saklayamıyor; bu yüzden veri, hesabındaki bir Google
@@ -36,7 +40,7 @@ E-Tablosunda duruyor. Arkadaşların hiçbir hesaba ihtiyaç duymaz.
 
 ## Yedekler (kayıtlar bir hatayla bozulmasın diye)
 
-1. **Kayıt sayfası:** her ekleme, oy, silme, tarih değişikliği kim yaptıysa adıyla ve tam veriyle eklenir; site bu sayfayı hiç silmez.
+1. **Kayıt sayfası:** her ekleme, düzenleme ve silme, geldiği cihazın etiketiyle (`cihaz-xxxx`) ve tam veriyle eklenir; site bu sayfayı hiç silmez.
 2. **Silme geri alınabilir:** "Sil" satırı kaldırmaz, `Evler` sayfasındaki `silindi` sütununu doldurur. Geri almak = o hücreyi boşalt.
 3. **Saatlik anlık görüntü:** değişiklik varsa tüm veri aynı tablodaki **Yedekler** sayfasına yeni satır olarak yazılır
    (ayrı dosya yok; kod yalnızca bu tabloya erişebiliyor). Kayıt ve Yedekler sayfaları elle değiştirilince uyarı verir.
@@ -49,13 +53,11 @@ E-Tablosunda duruyor. Arkadaşların hiçbir hesaba ihtiyaç duymaz.
 | Sayfa | Sütunlar |
 |---|---|
 | Evler | id, merkez, tur (airbnb/otel/diger), baslik, url, fiyat, fiyatTip (toplam/gecelik/kisi), kap, lat, lon, km, not, ekleyen, eklendi, guncellendi, silindi |
-| Oylar | kisi, tur (r = merkez, i = ev), hedef, deger (1 / -1 / 0), zaman |
-| Agalar | kisi, il, zaman |
-| Ayar | anahtar (giris, cikis, kisi), deger, kisi, zaman |
+| Oylar, Agalar, Ayar | eski sürümden (oy, il, tarih); site artık kullanmıyor, sunucu hâlâ kabul ediyor |
 | Kayıt | zaman, kisi, islem, veri (JSON) |
 
-Kimlik hesap değil isim: herkes ilk girişte ismini seçer, o cihazda hatırlanır. Linki olan herkes yazabildiği için linki
-sadece agalarla paylaş.
+İsim sorulmaz; `ekleyen` sütununa ve Kayıt sayfasına görünmez bir cihaz etiketi yazılır. Linki olan herkes yazabildiği
+için linki sadece agalarla paylaş.
 
 ## Yerelde deneme
 
