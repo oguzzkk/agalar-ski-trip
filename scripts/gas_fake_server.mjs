@@ -100,8 +100,6 @@ const ctx = {
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(codePath, 'utf8'), ctx, { filename: 'Code.gs' });
 const link = ctx.kurulum();
-const KEY = props.get('KEY');
-console.log('KEY', KEY);
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 http.createServer((req, res) => {
@@ -121,4 +119,4 @@ http.createServer((req, res) => {
   const f = path.join(docsDir, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname));
   if (!f.startsWith(path.resolve(docsDir)) && !path.resolve(f).startsWith(path.resolve(docsDir))) return send(403, 'no', 'text/plain');
   fs.readFile(f, (err, data) => (err ? send(404, 'yok', 'text/plain') : send(200, data, MIME[path.extname(f)] || 'application/octet-stream')));
-}).listen(PORT, '127.0.0.1', () => console.log(`hazır http://localhost:${PORT}/?k=${KEY}`));
+}).listen(PORT, '127.0.0.1', () => console.log(`hazır http://localhost:${PORT}/`));

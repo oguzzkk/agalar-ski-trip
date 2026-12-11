@@ -9,8 +9,8 @@
  * İzin: @OnlyCurrentDoc sayesinde kod YALNIZCA bağlı olduğu bu e-tabloya erişir
  * (diğer e-tablolarına, Drive'ına erişim istemez). İkinci izin, saatlik yedeğin arka planda çalışması içindir.
  *
- * Güvenlik: Sitenin kodu herkese açık; veriyi okumak ve yazmak için paylaşım linkindeki
- * ?k= erişim kodu gerekir. Kod, kurulum() çalışınca üretilir ve sadece bu projede saklanır.
+ * Erişim: site adresini bilen herkes okuyup yazabilir. Erişim kodu (?k=) 2026-12-11'de kullanıcının tercihiyle
+ * kaldırıldı; koruma aşağıdaki yedeklerde (kayıt defteri, geri alınabilir silme, saatlik anlık görüntü).
  *
  * Yedek (kayıtlar bir hatayla bozulmasın diye):
  *  1. Her yazma işlemi "Kayıt" sayfasına tam haliyle eklenir; bu sayfa hiç silinmez.
@@ -35,9 +35,7 @@ const TIPLER = ['toplam', 'gecelik', 'kisi'];
 
 /* ---------------- web uç noktaları ---------------- */
 
-function doGet(e) {
-  const p = (e && e.parameter) || {};
-  if (!keyOk_(p.k)) return out_({ok: false, err: 'kod'});
+function doGet() {
   return out_({ok: true, state: state_()});
 }
 
@@ -48,7 +46,6 @@ function doPost(e) {
   } catch (err) {
     return out_({ok: false, err: 'json'});
   }
-  if (!keyOk_(req.k)) return out_({ok: false, err: 'kod'});
   const kisi = str_(req.kisi, 30, false);
   if (!kisi) return out_({ok: false, err: 'kisi'});
   const lock = LockService.getScriptLock();
@@ -224,7 +221,7 @@ function geriYukle(satir) {
 
 /* ---------------- kurulum ---------------- */
 
-/** Bir kez çalıştır: sayfaları, erişim kodunu ve saatlik yedeği kurar. */
+/** Bir kez çalıştır: sayfaları ve saatlik yedeği kurar. Yeniden çalıştırmak güvenli (veriye dokunmaz). */
 function kurulum() {
   const ss = SpreadsheetApp.getActive();
   [T.ev, T.oy, T.aga, T.ayar, T.log].forEach(sheet_);
@@ -234,23 +231,24 @@ function kurulum() {
     }
   });
   const props = PropertiesService.getScriptProperties();
-  if (!props.getProperty('KEY')) props.setProperty('KEY', Utilities.getUuid().replace(/-/g, '').slice(0, 12));
+  props.deleteProperty('KEY'); // eski erişim kodu artık kullanılmıyor
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'yedekAl') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('yedekAl').timeBased().everyHours(1).create();
   yedekAl();
-  const link = SITE_URL + '?k=' + props.getProperty('KEY');
+  const link = SITE_URL;
   let b = ss.getSheetByName(T.bilgi);
   if (!b) {
     const bos = ss.getSheets().filter(function (s) { return /^(Sayfa1|Sheet1)$/.test(s.getName()) && s.getLastRow() === 0; })[0];
     b = bos ? bos.setName(T.bilgi) : ss.insertSheet(T.bilgi, 0);
   }
   b.clear();
-  b.getRange(1, 1, 7, 2).setValues([
+  b.getRange(1, 1, 8, 2).setValues([
     ['Agalara gönderilecek link', link],
+    ['Erişim', 'Adresi bilen herkes ev ekleyip silebilir; kod ya da hesap yok. Bir şey bozulursa Kayıt ve Yedekler\'den geri alınır.'],
     ['Yedekler', 'Saatte bir, değişiklik varsa tüm veri "Yedekler" sayfasına yeni satır olarak yazılır.'],
-    ['Kayıt', 'Her ekleme, oy ve silme yapanın adıyla "Kayıt" sayfasına eklenir; bu sayfa hiç silinmez.'],
+    ['Kayıt', 'Her ekleme, düzenleme ve silme, geldiği cihazın etiketiyle "Kayıt" sayfasına eklenir; bu sayfa hiç silinmez.'],
     ['Silinen evler', 'Evler sayfasında "silindi" sütunu dolu olanlar. Geri almak için o hücreyi boşalt.'],
     ['Uyarı', 'Sütunların sırasını ve başlıklarını değiştirme; site bu sırayla okur.'],
     ['Geri yükleme', 'Apps Script\'te geriYukle fonksiyonu: Yedekler sayfasındaki satırı veriye geri yazar.'],
@@ -354,10 +352,6 @@ function ms_(v) {
   return isFinite(t) ? t : null;
 }
 
-function keyOk_(k) {
-  const key = PropertiesService.getScriptProperties().getProperty('KEY');
-  return !!key && typeof k === 'string' && k === key;
-}
 
 function out_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
