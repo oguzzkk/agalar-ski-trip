@@ -6,6 +6,8 @@ Yılbaşı kayak tatili için ortak harita. Bilerek sade: iki sekme ve bir düğ
 - **Evler:** eklenen bütün evler, en yenisi üstte.
 - **+ Ev ekle:** ilanın linki, fiyatı, kaç kişilik olduğu ve haritada konumu. Herkes anında görür.
 
+Haritanın sağ üstünde iki görünüm var: **Yükselti** (karlı kabartma) ve **Normal harita** (OpenStreetMap; yollar, köyler, binalar). Konum seçerken Normal harita kendiliğinden açılır, böylece ev ilandaki haritayla aynı yere konur.
+
 Hesap ya da isim gerekmez: linki alan girer, ekler.
 
 - **Site:** https://oguzzkk.github.io/agalar-ski-trip/
@@ -85,7 +87,7 @@ Merkez eklemek/çıkarmak: `resorts_config.json`. Overpass yoğunsa 03 yedek sun
 
 ## Kaynaklar ve sınırlar
 
-- Pist, lift, yol, köy, otel, zirve ve "Sokak haritası" katmanı: **© OpenStreetMap katkıcıları (ODbL)**, Aralık 2026.
+- Pist, lift, yol, köy, otel, zirve ve "Normal harita" görünümü: **© OpenStreetMap katkıcıları (ODbL)**, Aralık 2026.
 - İl sınırları, göller: **Natural Earth** (kamu malı). Kabartma ve rakım: **AWS Terrain Tiles** (SRTM vb.).
 - Pist km'si yalnızca OSM'de çizili pistlerden hesaplanır; bazı küçük merkezlerin pisti hiç çizili değil.
   Rakımlar uydu verisinden (±10–30 m). Mesafeler kuş uçuşu.

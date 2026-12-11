@@ -154,9 +154,10 @@ h4.mt{margin-top:16px}
 .delc{border:1px solid #c0262d;border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .delc p{margin:0;flex-basis:100%}
 #toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:2000;max-width:min(92vw,460px)}
-#pickhint{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:1000;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 14px;display:flex;gap:10px;align-items:center;font-weight:600;white-space:nowrap}
+#pickhint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:1000;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 14px;display:flex;gap:10px;align-items:center;font-weight:600;white-space:nowrap}
 #pickhint button{background:var(--bg);color:var(--ink);border:0;border-radius:7px;padding:6px 10px;font-weight:700;cursor:pointer}
 .picking .leaflet-container{cursor:crosshair}
+.picking .legend{display:none}
 .legend{position:absolute;left:10px;bottom:22px;z-index:900;background:color-mix(in srgb,var(--bg) 90%,transparent);border-radius:8px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:600;max-width:calc(100% - 20px)}
 .legend i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .mapw[data-z="4"] .legend,.mapw[data-z="5"] .legend,.mapw[data-z="6"] .legend,.mapw[data-z="7"] .legend{display:none}
@@ -234,13 +235,13 @@ h4.mt{margin-top:16px}
 .agl{stroke:var(--or);stroke-width:2px;stroke-dasharray:5 5;fill:none}
 .mapw[data-z="9"] .agl,.mapw[data-z="11"] .agl,.mapw[data-z="13"] .agl{display:none}
 .pin{position:absolute;left:-14px;top:-38px;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--or);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:grab}
-.mapctl{position:absolute;right:10px;top:10px;z-index:1000;display:flex;gap:6px;align-items:flex-start}
+.mapctl{position:absolute;right:10px;top:10px;z-index:1000;display:flex;gap:3px;padding:3px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .laypop{position:absolute;right:0;top:46px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:6px 12px;display:grid;min-width:210px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .laypop label{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .laypop input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--or)}
-.mapbtn{background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-weight:700;min-height:40px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mapbtn{background:none;color:var(--ink);border:0;border-radius:7px;padding:6px 12px;font-weight:700;min-height:38px;cursor:pointer;white-space:nowrap}
 .mapbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.street .wt,.street .rd,.street .rdc,.street .lb,.street .pk,.street .pb{display:none}
+.street .wt,.street .rd,.street .rdc,.street .lb,.street .pk,.street .pb,.street .trl{display:none}
 .who{background:var(--or2)}
 .names{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .whof{display:flex;gap:8px}
@@ -314,7 +315,7 @@ h2{font-size:30px}
   <div class="mapw" data-z="5">
     <div id="map" role="application" aria-label="Kayak merkezleri haritası"></div>
     <div id="pickhint" hidden><span>Evin yerine haritada dokun</span><button type="button" data-act="pickcancel">Vazgeç</button></div>
-    <div class="mapctl"><button type="button" class="mapbtn" id="stbtn" data-act="street" aria-pressed="false">Sokak haritası</button></div>
+    <div class="mapctl" role="group" aria-label="Harita görünümü"><button type="button" class="mapbtn" data-act="street" data-v="0" aria-pressed="true">Yükselti</button><button type="button" class="mapbtn" data-act="street" data-v="1" aria-pressed="false">Normal harita</button></div>
     <div class="legend" aria-label="Harita anahtarı"><span><i style="background:#1e9e4a"></i>Çok kolay</span><span><i style="background:#1f6fd6"></i>Kolay</span><span><i style="background:#d7262e"></i>Orta</span><span><i style="background:#14171b"></i>Zor</span><span><i style="background:#121519;height:2px"></i>Lift</span><span><i style="background:#5b6878;width:8px;height:8px;border-radius:50%"></i>Otel</span></div>
   </div>
   <aside id="panel" aria-label="Merkezler ve evler"><div id="pv"><section class="sec"><p class="lead">Harita yükleniyor…</p></section></div></aside>
@@ -655,7 +656,7 @@ async function saveForm(){
     stopPick();removePick();S.form=null;S.hl=id;S.pend=id;openResort(r,{fly:false});toast('Kaydedildi, herkes görüyor.');
   }catch(e){b.disabled=false;b.textContent='Kaydet';fail(e)}
 }
-function startPick(){S.picking=true;mapw.classList.add('picking');$('#pickhint').hidden=false;const r=S.form&&D.by[S.form.r];if(r&&map.getZoom()<10)map.flyToBounds(boundsOf(r).pad(.8),{maxZoom:12.5,duration:.6})}
+function startPick(){S.picking=true;mapw.classList.add('picking');$('#pickhint').hidden=false;setStreet(true);const r=S.form&&D.by[S.form.r];if(r&&map.getZoom()<10)map.flyToBounds(boundsOf(r).pad(.8),{maxZoom:12.5,duration:.6})}
 const pickHere=e=>{if(!S.picking||!S.form)return false;setLoc(e.latlng.lat,e.latlng.lng);stopPick();return true};
 function stopPick(){S.picking=false;if(mapw)mapw.classList.remove('picking');$('#pickhint').hidden=true}
 function setLoc(lat,lon){if(!S.form)return;S.form.lat=+lat.toFixed(5);S.form.lon=+lon.toFixed(5);S.form.r=nearest([lat,lon]).id;ensureDetail(S.form.r);placePick();updLoc()}
@@ -727,12 +728,16 @@ function start(){
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')nudge()});
   window.addEventListener('online',nudge);window.addEventListener('focus',nudge);
 }
-function toggleStreet(){
-  S.street=!S.street;
-  if(S.street){street=street||L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{pane:'tiles',maxZoom:19,maxNativeZoom:19});street.addTo(map);if(map.getZoom()<12&&S.sel&&D.by[S.sel])map.flyToBounds(boundsOf(D.by[S.sel]).pad(.6),{maxZoom:14,duration:.6})}
+/* Harita görünümü: Yükselti (kabartma) ya da Normal harita (OpenStreetMap; yollar, köyler, binalar).
+   Konum seçerken Normal harita kendiliğinden açılır ki ev, ilandaki haritayla aynı yere konsun. */
+function setStreet(on){
+  if(!map||S.street===on)return;
+  S.street=on;
+  if(on){street=street||L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{pane:'tiles',maxZoom:19,maxNativeZoom:19});street.addTo(map)}
   else if(street)map.removeLayer(street);
-  mapw.classList.toggle('street',S.street);
-  const b=$('#stbtn');b.textContent=S.street?'Kabartma haritası':'Sokak haritası';b.setAttribute('aria-pressed',String(S.street));
+  map.setMaxZoom(on?19:17); /* normal haritada bina ölçeğine kadar yakınlaş */
+  mapw.classList.toggle('street',on);
+  for(const b of document.querySelectorAll('[data-act=street]'))b.setAttribute('aria-pressed',String((b.dataset.v==='1')===on));
 }
 
 /* ---------- olaylar ---------- */
@@ -753,7 +758,7 @@ document.addEventListener('click',e=>{
   else if(a==='del')$('#delc').hidden=false;
   else if(a==='delno')$('#delc').hidden=true;
   else if(a==='delyes'){const fid=S.form&&S.form.id,r=S.form&&S.form.r;if(!fid||!canAct())return;b.disabled=true;post('ilanSil',{id:fid}).then(()=>{stopPick();removePick();S.form=null;S.hl=null;toast('Silindi. Yedekte duruyor.');if(r&&D.by[r])openResort(r,{fly:false});else goHome()}).catch(e=>{b.disabled=false;fail(e)})}
-  else if(a==='street')toggleStreet();
+  else if(a==='street')setStreet(b.dataset.v==='1');
 });
 document.addEventListener('submit',e=>{if(e.target.id==='fm'){e.preventDefault();saveForm()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.picking)stopPick()});
