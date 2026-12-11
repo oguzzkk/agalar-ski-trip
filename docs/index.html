@@ -346,9 +346,11 @@ const loaded={};
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}};
 /* isim sorulmuyor; E-Tablo'daki Kayıt sayfasında kayıtların hangi cihazdan geldiği ayrılsın diye görünmez bir cihaz etiketi gider */
 const WHO=(()=>{let d=LS.get('ast-me')||LS.get('ast-dev');if(!d){d='cihaz-'+Math.random().toString(36).slice(2,6);LS.set('ast-dev',d)}return d})();
-/* sunucu adresi config.js'de; erişim kodu paylaşım linkinde (?k=) ve bu cihazda hatırlanır */
-const API={url:'',k:''};
-{const q=new URLSearchParams(location.search),c=window.AST_CONFIG||{};API.url=/^https:\/\/|^http:\/\/localhost/.test(c.api||'')?c.api:'';const k=(q.get('k')||'').trim();if(k)LS.set('ast-k',k);API.k=k||LS.get('ast-k')||'';if(!API.url)S.conn='off';else if(!API.k)S.conn='kod'}
+/* sunucu adresi config.js'de */
+const API={url:''};
+{const c=window.AST_CONFIG||{};API.url=/^https:\/\/|^http:\/\/localhost/.test(c.api||'')?c.api:'';if(!API.url)S.conn='off';
+/* eskiden linkte erişim kodu vardı (?k=…); artık gerek yok: eski linkler de açılır, adres çubuğu sadeleşir */
+LS.set('ast-k',null);if(/[?&]k=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}
 /* bu cihazda hatırlanır: açık sekme ve küçük merkezlerin gösterilip gösterilmediği */
 S.tab=LS.get('ast-tab')==='ev'?'ev':'merkez';
 S.all=LS.get('ast-all')==='1';
@@ -373,7 +375,6 @@ let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;cl
 /* ---------- panel ---------- */
 function connText(){
   if(S.conn==='off')return 'Veri sunucusu kurulmadı';
-  if(S.conn==='kod')return 'Erişim kodu yok';
   if(S.conn==='wait')return 'Bağlanıyor…';
   if(S.conn==='err')return `Bağlantı yok${S.cerr?` (${S.cerr})`:''}, tekrar deneniyor`;
   return S.busy?'Kaydediliyor…':'Canlı';
@@ -396,7 +397,6 @@ function hrow(x){
 const onboard=()=>`<div class="empty m"><b>Henüz ev yok.</b><ol class="steps"><li>Merkezler sekmesinden bir merkezi aç, “Airbnb'de ara” ile bak.</li><li>Beğendiğin evi “+ Ev ekle” ile linki ve fiyatıyla haritaya iğnele; herkes görür.</li></ol></div>`;
 function vNote(){
   if(S.conn==='off')return `<section class="sec"><div class="box" style="margin:0">Ortak liste için veri sunucusu henüz bağlanmadı; harita ve merkez bilgileri yine de çalışıyor.</div></section>`;
-  if(S.conn==='kod')return `<section class="sec"><div class="box" style="margin:0">Evleri görmek ve eklemek için agalara gönderilen linkle aç (sonunda <b>?k=</b> olan link). Bir kez açınca bu cihaz hatırlar.</div></section>`;
   return '';
 }
 function vTabs(){
@@ -687,33 +687,31 @@ function applyState(s){
 /* pencereye dönünce ya da ağ gelince: 3 sn'den uzun süren (uykudan kalma) isteği beklemeden bırak, hemen yeniden dene */
 function nudge(){if(pulling&&pullC&&Date.now()-pullAt>3000){kick=true;pullC.abort()}else pull()}
 async function pull(){
-  if(!API.url||!API.k||pulling||S.busy)return;
+  if(!API.url||pulling||S.busy)return;
   pulling=true;kick=false;const g=gen;clearTimeout(retryT);pullC=new AbortController();pullAt=Date.now();
   try{
-    const j=await api(API.url+'?op=all&k='+encodeURIComponent(API.k),{cache:'no-store'},20000,pullC);
-    if(!j.ok){if(j.err==='kod'){S.conn='kod';render();return}const e=new Error(j.err||'hata');e.srv=j.err||'hata';throw e}
+    const j=await api(API.url+'?op=all',{cache:'no-store'},20000,pullC);
+    if(!j.ok){const e=new Error(j.err||'hata');e.srv=j.err||'hata';throw e}
     if(g===gen&&!S.busy)applyState(j.state);
-  }catch(e){if(kick){kick=false;retryT=setTimeout(pull,0)}else if(S.conn!=='kod'){S.conn='err';S.cerr=why(e);renderBar();retryT=setTimeout(pull,4000)}}
+  }catch(e){if(kick){kick=false;retryT=setTimeout(pull,0)}else{S.conn='err';S.cerr=why(e);renderBar();retryT=setTimeout(pull,4000)}}
   finally{pulling=false}
 }
 async function post(op,data){
   gen++;S.busy++;renderBar();
   try{
-    const j=await api(API.url,{method:'POST',body:JSON.stringify({op,k:API.k,kisi:WHO,data})},40000);
+    const j=await api(API.url,{method:'POST',body:JSON.stringify({op,kisi:WHO,data})},40000);
     if(!j.ok){const e=new Error(j.err||'hata');e.code=j.err;throw e}
     gen++;S.busy--;applyState(j.state);return j;
   }catch(e){S.busy=Math.max(0,S.busy-1);renderBar();throw e}
 }
 function canAct(){
   if(!API.url){toast('Veri sunucusu henüz bağlanmadı.');return false}
-  if(!API.k||S.conn==='kod'){toast('Erişim kodu eksik: agalara gönderilen linkle aç.');return false}
   if(!S.ready){toast('Liste henüz yüklenmedi, birazdan tekrar dene.');pull();return false}
   return true;
 }
 function fail(e){
   const c=e&&e.code;
-  if(c==='kod'){S.conn='kod';render();toast('Erişim kodu geçersiz: agalara gönderilen linkle aç.')}
-  else if(c==='eksik')toast('Başlık, fiyat ve konum gerekli.');
+  if(c==='eksik')toast('Başlık, fiyat ve konum gerekli.');
   else if(c==='yok')toast('Bu ev silinmiş görünüyor.');
   else if(c==='mesgul')toast('Sunucu meşgul; birkaç saniye sonra tekrar dene.');
   else if(e&&e.name==='AbortError')toast('Sunucu geç cevap verdi; birkaç saniye sonra listeye bak, kaydolmuş olabilir.');
@@ -723,7 +721,7 @@ function fail(e){
 function changed(){render();syncMap()}
 function start(){
   renderBar();
-  if(!API.url||!API.k){render();return}
+  if(!API.url){render();return}
   pull();
   setInterval(()=>{if(document.visibilityState==='visible')pull()},15000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')nudge()});

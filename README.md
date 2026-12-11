@@ -9,8 +9,8 @@ Yılbaşı kayak tatili için ortak harita. Bilerek sade: iki sekme ve bir düğ
 Hesap ya da isim gerekmez: linki alan girer, ekler.
 
 - **Site:** https://oguzzkk.github.io/agalar-ski-trip/
-- **Agalara gönderilecek link:** veri sunucusu kurulunca E-Tablo'nun **Bilgi** sayfasında çıkar (`...?k=ERİŞİM_KODU`).
-  Kod linkte durur, repoda yoktur; kodsuz açan haritayı görür ama evleri göremez.
+- **Erişim:** agalara bu adresi gönder; kod ya da hesap gerekmez. Adresi bilen herkes ev ekleyip silebilir
+  (bilerek böyle: erişim kodu 2026-12-11'de sadelik için kaldırıldı). Bir şey bozulursa aşağıdaki yedeklerden geri alınır.
 
 ## Nasıl çalışıyor
 
@@ -33,8 +33,8 @@ E-Tablosunda duruyor. Arkadaşların hiçbir hesaba ihtiyaç duymaz.
    çalışma* (saatlik yedek için). "Tüm e-tabloların" yazıyorsa onaylama: kod değişmiş demektir.
 4. **Dağıt → Yeni dağıtım** → tür: **Web uygulaması** · Yürütme: **Ben** · Erişimi olanlar: **Herkes** → **Dağıt** →
    çıkan **Web uygulaması URL'sini** (`.../exec`) kopyala.
-5. Bu URL'yi `docs/config.js` içine yaz (`api: '...'`) ve push et (ya da Claude'a ver). Agalara E-Tablo'nun
-   **Bilgi** sayfasındaki linki gönder.
+5. Bu URL'yi `docs/config.js` içine yaz (`api: '...'`) ve push et (ya da Claude'a ver). Agalara site adresini
+   gönder.
 
 `Code.gs`'yi sonradan değiştirirsen: **Dağıt → Dağıtımları yönet → kalem → Sürüm: Yeni sürüm → Dağıt** (URL aynı kalır).
 
@@ -65,8 +65,7 @@ için linki sadece agalarla paylaş.
 node scripts/gas_fake_server.mjs apps-script/Code.gs docs 8768
 ```
 
-`Code.gs`'yi bellekteki sahte bir E-Tablo ile çalıştırır; terminalde yazan `KEY` ile
-`http://localhost:8768/?k=KEY` aç. `/__dump` tabloları, `/__yedek` yedeği, `/__geri` geri yüklemeyi gösterir.
+`Code.gs`'yi bellekteki sahte bir E-Tablo ile çalıştırır; `http://localhost:8768/` aç. `/__dump` tabloları, `/__yedek` yedeği, `/__geri` geri yüklemeyi gösterir.
 
 ## Harita verisini yeniden üretme
 
