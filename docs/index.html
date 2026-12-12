@@ -427,8 +427,8 @@ function links(r){
   const place=r.ad+', '+ilFirst(r.il);
   const a=new URLSearchParams();
   a.set('ne_lat',(r.p[0]+.16).toFixed(4));a.set('ne_lng',(r.p[1]+.21).toFixed(4));a.set('sw_lat',(r.p[0]-.16).toFixed(4));a.set('sw_lng',(r.p[1]-.21).toFixed(4));a.set('search_by_map','true');
-  const b=new URLSearchParams({ss:r.ad+' '+ilFirst(r.il),no_rooms:'1'});
-  const L=[[`https://www.airbnb.com.tr/s/${encodeURIComponent(place)}/homes?${a}`,'Airbnb\'de ara'],[`https://www.booking.com/searchresults.tr.html?${b}`,'Booking\'de ara'],
+  /* Booking, Türkiye'den bağlanana Türkiye'deki otelleri göstermiyor; otel için Google'ın otel araması (fiyatları birçok siteden toplar) */
+  const L=[[`https://www.airbnb.com.tr/s/${encodeURIComponent(place)}/homes?${a}`,'Airbnb\'de ara'],[`https://www.google.com/travel/search?q=${encodeURIComponent(r.ad+' '+ilFirst(r.il)+' otelleri')}`,'Otel ara'],
     [`https://www.google.com/search?q=${encodeURIComponent(r.ad+' kayak merkezi kar durumu')}`,'Kar durumu'],[`https://www.google.com/maps/search/?api=1&query=${r.p[0]},${r.p[1]}`,'Google Haritalar']];
   return L.map(([u,t])=>`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${t}${IC.out}</a>`).join('');
 }
